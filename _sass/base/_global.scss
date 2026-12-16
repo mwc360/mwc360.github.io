@@ -970,6 +970,53 @@ details,
   text-align: center;
 }
 
+.playground-parquet-file {
+  display: grid;
+  gap: 0.3rem;
+  grid-template-columns: auto 1fr 1fr 0.8fr auto;
+  align-items: stretch;
+
+  > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.2rem;
+    border: 1px solid var(--table-header-border);
+    border-radius: 4px;
+    background: var(--table-header);
+    font-family: $monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--meta);
+  }
+
+  .is-magic {
+    padding: 0 0.3rem;
+    writing-mode: vertical-rl;
+    border-color: var(--inline-keyword);
+  }
+
+  .is-rg {
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.25rem;
+
+    i {
+      display: block;
+      width: 100%;
+      height: 0.65rem;
+      border: 1px solid var(--table-header-border);
+      border-radius: 2px;
+      background: var(--surface);
+    }
+  }
+
+  .is-footer {
+    border-style: dashed;
+    border-color: var(--inline-string);
+  }
+}
+
 .playground-card-body {
   display: flex;
   flex-direction: column;

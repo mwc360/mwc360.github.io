@@ -119,4 +119,29 @@ wide: true
       </div>
     </div>
   </article>
+
+  <article class="playground-card">
+    <span class="playground-card-visual is-parquet" aria-hidden="true">
+      <span class="playground-parquet-file">
+        <span class="is-magic">PAR1</span>
+        <span class="is-rg"><i></i><i></i><i></i></span>
+        <span class="is-rg"><i></i><i></i><i></i></span>
+        <span class="is-footer">footer</span>
+        <span class="is-magic">PAR1</span>
+      </span>
+    </span>
+    <div class="playground-card-body">
+      {% include technology_marks.liquid technologies="spark,delta,databricks,fabric" %}
+      <p class="playground-card-meta">Apache Parquet · File Format</p>
+      <h2><a href="{{ '/playground/parquet-file-anatomy/' | relative_url }}">Anatomy of a Parquet file</a></h2>
+      <p>Click through row groups, column chunks, dictionary and data pages, indexes, and the footer, then watch a reader skip bytes.</p>
+      <ul class="playground-topics" aria-label="Concepts covered">
+        <li>Columnar layout</li>
+        <li>Data skipping</li>
+      </ul>
+      <div class="playground-card-actions">
+        <a class="playground-open" href="{{ '/playground/parquet-file-anatomy/' | relative_url }}">Open simulator <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </article>
 </section>
