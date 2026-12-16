@@ -236,7 +236,7 @@ input[type=range]{width:100%;accent-color:var(--cp-link);cursor:pointer}
 .chunk{display:flex;align-items:stretch;min-width:0;border:1px solid var(--cp-border-strong);border-radius:9px;background:var(--cp-surface);cursor:pointer;transition:opacity .2s ease,border-color .2s ease}
 .chunk:hover:not(:has(.pg:hover)){border-color:var(--cp-link)}
 .chunk.sel{border-color:var(--cp-link);outline:2px solid var(--cp-link);outline-offset:1px}
-.filemap .chunk>button.node.chead{flex:0 0 8.2rem;border:0;border-right:1px solid var(--cp-border);border-radius:8px 0 0 8px;background:var(--cp-surface-soft);font-family:var(--cp-mono);font-size:12px;padding:5px 8px}
+.filemap .chunk>button.node.chead{flex:0 0 10.4rem;border:0;border-right:1px solid var(--cp-border);border-radius:8px 0 0 8px;background:var(--cp-surface-soft);font-family:var(--cp-mono);font-size:12px;padding:5px 8px}
 .filemap .chunk>button.node.chead:hover,.chunk:hover:not(:has(.pg:hover))>button.node.chead{background:var(--cp-surface-soft);color:var(--cp-link)}
 .filemap .chunk>button.node.chead.sel{outline:none;color:var(--cp-link)}
 .filemap .chunk>button.node.chead:focus-visible{outline:3px solid var(--cp-link);outline-offset:1px}
@@ -247,7 +247,7 @@ input[type=range]{width:100%;accent-color:var(--cp-link);cursor:pointer}
 .chunk .fallback.is-mid{color:var(--cp-warning)}
 .filemap .chunk button.node.pg.fbpg{border-color:var(--cp-warning);background:var(--cp-warning-soft)}
 .sw.fb{border-color:var(--cp-warning);background:var(--cp-warning-soft)}
-.mrow{display:grid;grid-template-columns:8.2rem minmax(0,1fr);gap:6px;align-items:center}
+.mrow{display:grid;grid-template-columns:5.3rem minmax(0,1fr);gap:6px;align-items:center}
 .mrow .lab{font-size:12px;font-weight:600;color:var(--cp-text-muted);padding-left:4px}
 .pages{display:flex;flex-wrap:wrap;gap:3px;min-width:0}
 .filemap button.node.pg{min-width:2.2rem;height:1.8rem;padding:0 6px;justify-content:center;font:700 11px/1 var(--cp-mono);border-radius:5px;border-color:var(--cp-border-strong)}
@@ -279,11 +279,11 @@ input[type=range]{width:100%;accent-color:var(--cp-link);cursor:pointer}
 .insp-kind.opt{border-style:dashed;background:transparent;text-transform:none;letter-spacing:0}
 .topt{display:inline-block;margin-left:2px;padding:0 6px;border:1px dashed var(--cp-border-strong);border-radius:99px;font:600 9.5px/1.5 var(--cp-font);letter-spacing:.03em;text-transform:uppercase;color:var(--cp-text-soft);vertical-align:1px}
 .optnote,.insp p.optnote{margin:4px 0 8px;font-size:12px;line-height:1.5;color:var(--cp-text-muted)}
-.insp h3,.start h3,.rc-head h3{font-size:1.2em}
+.insp h3,.start h3,.rc-head h3{font-size:1.2em;overflow-wrap:anywhere}
 .insp h3{margin:6px 0 2px}
 .insp .where{margin:0 0 10px;font-size:12.5px;color:var(--cp-text-muted);font-family:var(--cp-mono)}
 .insp h4{margin:14px 0 4px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--cp-text-soft)}
-.insp p,.panel-lead,.start p,.rc-desc{font-size:15px;line-height:1.6;margin:0 0 8px}
+.insp p,.panel-lead,.start p,.rc-desc{font-size:15px;line-height:1.6;margin:0 0 8px;overflow-wrap:anywhere}
 .insp .note{font-size:15px}
 .thrift{margin:0;padding:8px 10px;border:1px solid var(--cp-border);border-radius:8px;background:var(--cp-surface-soft);font:12px/1.5 var(--cp-mono);color:var(--cp-text);overflow:auto;max-height:34rem;white-space:pre;max-width:100%}
 .thrift .tk{color:var(--cp-link)}
@@ -297,6 +297,7 @@ input[type=range]{width:100%;accent-color:var(--cp-link);cursor:pointer}
 .minibar{display:flex;gap:2px;height:22px;margin:4px 0 4px;border-radius:5px;overflow:hidden}
 .minibar span{display:flex;align-items:center;justify-content:center;min-width:max-content;padding:0 6px;font:600 10px/1 var(--cp-mono);color:var(--cp-text);background:var(--cp-surface-soft);border:1px solid var(--cp-border-strong);white-space:nowrap}
 .minibar .mh{border-style:dashed}
+.minibar .mr{background:var(--cp-warning-soft);border-color:var(--cp-warning);color:var(--cp-warning)}
 .minibar .mv{background:var(--cp-accent-soft);border-color:var(--cp-link);color:var(--cp-link)}
 .mbkey{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--cp-text-muted);margin-bottom:6px}
 .hexrow{display:flex;gap:4px;flex-wrap:wrap;margin:2px 0 8px}
@@ -388,6 +389,13 @@ input[type=range]{width:100%;accent-color:var(--cp-link);cursor:pointer}
 @keyframes cp-enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 /* Logical table */
+.schemabar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px;padding:8px 12px;border:1px solid var(--cp-border);border-radius:12px;background:var(--cp-surface-soft)}
+.schemabar .sblbl{font-size:13px;font-weight:700;color:var(--cp-text);white-space:nowrap}
+.schemabar .seg-btns button{padding:5px 10px;font-size:12.5px}
+.schemabar .sbnote{flex:1 0 100%;margin:0;font-size:12.5px;line-height:1.45;color:var(--cp-text-muted)}
+.shred-opt{display:inline-flex;align-items:center;gap:6px;margin-left:4px;padding-left:10px;border-left:1px solid var(--cp-border);font-size:13px;font-weight:600;color:var(--cp-text);cursor:pointer;white-space:nowrap}
+.shred-opt[hidden]{display:none}
+.shred-opt input{width:15px;height:15px;accent-color:var(--cp-link);cursor:pointer;margin:0}
 .tblbox{position:relative;max-height:15.5rem;overflow:auto;border:1px solid var(--cp-border);border-radius:12px;background:var(--cp-surface);scroll-behavior:smooth}
 .tblnote{margin:6px 0 0;font-size:12px;color:var(--cp-text-muted)}
 .dtable td[data-r],.dtable thead th[data-c]{cursor:pointer}
@@ -415,13 +423,21 @@ input[type=range]{width:100%;accent-color:var(--cp-link);cursor:pointer}
 .rc-list{margin:0;padding-left:1.1rem;font-size:13.5px;line-height:1.6;color:var(--cp-text)}
 .rc-list code{font-size:12.5px}
 .dtable{width:100%;border-collapse:collapse;font:12.5px/1.3 var(--cp-mono)}
-.dtable th,.dtable td{padding:3px 8px;border-bottom:1px solid var(--cp-border);text-align:left;white-space:nowrap}
+.dtable th,.dtable td{padding:3px 6px;border-bottom:1px solid var(--cp-border);text-align:left;white-space:nowrap}
 .dtable thead th{position:sticky;top:0;z-index:1;background:var(--cp-surface-soft);font-family:var(--cp-font);font-size:12px;color:var(--cp-text-muted)}
 .dtable thead th small{display:block;font-family:var(--cp-mono);font-weight:400;font-size:10.5px;color:var(--cp-text-soft)}
 .dtable tr.rgsep th{background:var(--cp-bg-elevated);font-family:var(--cp-font);font-size:12px;color:var(--cp-text-muted);font-weight:700}
 .dtable td.rn{color:var(--cp-text-soft)}
 .dtable td.nul{color:var(--cp-text-soft);font-style:italic}
 .dtable td.hl{background:var(--cp-link-soft);color:var(--cp-link);font-weight:700}
+.sf{display:inline-block;padding:0 3px;border-radius:4px;cursor:pointer;transition:background .15s ease,color .15s ease}
+.sf:hover,.sf-el:hover{outline:1px solid var(--cp-link);outline-offset:-1px}
+.sf-el{display:inline-block;padding:0 2px;border-radius:4px;cursor:pointer}
+.sf.sf-hl,.sf.sf-scope{background:var(--cp-link-soft);color:var(--cp-link);font-weight:600}
+.sf.sf-rq{background:var(--cp-link);color:var(--cp-accent-fg);font-weight:700}
+.subcol{display:inline;padding:0 3px;margin:0;border:1px solid var(--cp-border-strong);border-radius:4px;background:var(--cp-surface);color:var(--cp-text);font:600 10.5px/1.3 var(--cp-mono);cursor:pointer;vertical-align:baseline}
+.subcol:hover,.subcol[aria-pressed="true"]{border-color:var(--cp-link);background:var(--cp-accent-soft);color:var(--cp-link)}
+.subcol:active{transform:none}
 .dtable td.pgb{border-top:2px dashed var(--cp-border-strong)}
 
 /* Code cells mirror the blog's Rouge / GitHub Dark markdown blocks
@@ -479,7 +495,7 @@ footer a{color:var(--cp-link)}
 <body>
 <main class="wrap">
   <h1>Anatomy of a Parquet file</h1>
-  <p class="sub">Write a 48-row <code>orders</code> table to Parquet, then click any part of the file &mdash; magic bytes, row groups, column chunks, dictionary and data pages, indexes, and the footer &mdash; to see exactly what it stores and why it exists. Then run a query to watch a reader use that metadata to skip bytes.</p>
+  <p class="sub">Write a 32-row <code>orders</code> table to Parquet, then click any part of the file &mdash; magic bytes, row groups, column chunks, dictionary and data pages, indexes, and the footer &mdash; to see exactly what it stores and why it exists. Then run a query to watch a reader use that metadata to skip bytes.</p>
 
   <h2>The file, byte by byte</h2>
   <p class="sub">Change a setting to rewrite the file, pick cells in the table to see <strong>Where it lives</strong>, click any block to <strong>Inspect</strong> it, or switch to <strong>Query</strong> to watch a reader skip bytes.</p>
@@ -494,13 +510,13 @@ footer a{color:var(--cp-link)}
       <div class="cfg">
         <div class="row"><label class="label" for="rgSlider">Rows per row group</label><span class="cur" id="rgOut">16</span></div>
         <span class="name">parquet.block.size</span>
-        <input type="range" id="rgSlider" min="0" max="4" step="1" value="2" aria-describedby="rgHint">
+        <input type="range" id="rgSlider" min="0" max="3" step="1" value="2" aria-describedby="rgHint">
         <p class="hint" id="rgHint">Modeled in rows. Real writers close a row group by bytes (128 MB default).</p>
       </div>
       <div class="cfg">
         <div class="row"><label class="label" for="pgSlider">Rows per data page</label><span class="cur" id="pgOut">8</span></div>
         <span class="name">parquet.page.size</span>
-        <input type="range" id="pgSlider" min="0" max="5" step="1" value="2" aria-describedby="pgHint">
+        <input type="range" id="pgSlider" min="0" max="3" step="1" value="1" aria-describedby="pgHint">
         <p class="hint" id="pgHint">Modeled in rows. Real writers close a page at ~1 MB or 20,000 rows.</p>
       </div>
       <div class="cfg">
@@ -532,7 +548,20 @@ footer a{color:var(--cp-link)}
   </section>
 
   <h3 class="subhead">The data being written</h3>
-  <p class="sub">The writer sees rows, but Parquet stores columns. Select anything in the file and the cells it holds light up here. <strong>Click or drag cells</strong> to see which physical pages hold them (and which sibling values share those pages). Click or drag column headers for whole columns, row numbers for whole rows, Shift-click to extend, and <span id="modKey">⌘</span>-click to add or remove. To see what a real <code>WHERE</code> query skips, use the <strong>Query</strong> tab.</p>
+  <p class="sub">The writer sees rows, but Parquet stores columns. Select anything in the file and the cells it holds light up here. <strong>Click or drag cells</strong> to see which physical pages hold them (and which sibling values share those pages). Click or drag column headers for whole columns, row numbers for whole rows, Shift-click to extend, and <span id="modKey">⌘</span>/Alt-click to add or remove. To see what a real <code>WHERE</code> query skips, use the <strong>Query</strong> tab.</p>
+  <div class="schemabar">
+    <span class="sblbl" id="complexLabel">Complex column</span>
+    <div class="seg-btns" role="group" aria-labelledby="complexLabel" id="complexBtns">
+      <button type="button" data-complex="none" aria-pressed="false">none</button>
+      <button type="button" data-complex="struct" aria-pressed="true">struct</button>
+      <button type="button" data-complex="array" aria-pressed="false">array&lt;struct&gt;</button>
+      <button type="button" data-complex="map" aria-pressed="false">map</button>
+      <button type="button" data-complex="nested" aria-pressed="false">nested struct</button>
+      <button type="button" data-complex="variant" aria-pressed="false">variant</button>
+    </div>
+    <label class="shred-opt" id="shredWrap" hidden><input type="checkbox" id="optShred"><span>Shredded (<code>data.channel</code>)</span></label>
+    <p class="sbnote">Switch the 5th column&rsquo;s data type to compare how Parquet flattens nested fields into leaf chunks, tracks Dremel levels, and changes what queries can project or prune.</p>
+  </div>
   <div class="tblbox" tabindex="0" role="region" aria-label="Table rows in physical order, grouped by row group" id="tblbox"></div>
   <p class="tblnote" id="tblNote"></p>
   <div class="tlegend" aria-label="Table legend"><span><i class="sw rq"></i>cells you picked</span><span><i class="sw scope"></i>other values sharing the same page(s)</span><span><i class="sw hlsw"></i>cells in the selected block</span></div>
@@ -615,7 +644,7 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
   </section>
 
   <footer>
-    Simplified, deterministic model. The 48-row table is tiny on purpose, so every structure is visible. Row groups and pages are cut by row count, not by bytes. Data page and dictionary sizes follow PLAIN, RLE/bit-packed hybrid, and (in V2) DELTA_BINARY_PACKED / DELTA_BYTE_ARRAY encodings, but footer, index, and page-header sizes are approximations of their Thrift compact encoding. Compression ratios are illustrative (snappy &asymp; 0.8&times;, zstd &asymp; 0.65&times;), not measured. Dictionary fallback follows parquet-java: the first page must come out smaller with the dictionary than as PLAIN, and a dictionary that outgrows its byte cap switches the rest of the chunk to PLAIN. Bloom filters use Parquet's Split Block Bloom Filter layout (256-bit blocks and official salt constants) with a lightweight 64-bit hash in place of XXH64. Real page boundaries differ between columns, which is why the OffsetIndex stores <code>first_row_index</code>. Here they line up for readability.
+    Simplified, deterministic model. The 32-row table is tiny on purpose, so every structure is visible. Row groups and pages are cut by row count, not by bytes. Data page and dictionary sizes follow PLAIN, RLE/bit-packed hybrid, and (in V2) DELTA_BINARY_PACKED / DELTA_BYTE_ARRAY encodings, but footer, index, and page-header sizes are approximations of their Thrift compact encoding. Compression ratios are illustrative (snappy &asymp; 0.8&times;, zstd &asymp; 0.65&times;), not measured. Dictionary fallback follows parquet-java: the first page must come out smaller with the dictionary than as PLAIN, and a dictionary that outgrows its byte cap switches the rest of the chunk to PLAIN. Bloom filters use Parquet's Split Block Bloom Filter layout (256-bit blocks and official salt constants) with a lightweight 64-bit hash in place of XXH64. Real page boundaries differ between columns, which is why the OffsetIndex stores <code>first_row_index</code>. Here they line up for readability.
     <br>References: <a href="https://parquet.apache.org/docs/file-format/" target="_blank" rel="noopener noreferrer">Apache Parquet file format</a> &middot; <a href="https://parquet.apache.org/docs/file-format/data-pages/encodings/" target="_blank" rel="noopener noreferrer">Encodings</a> &middot; <a href="https://parquet.apache.org/docs/file-format/pageindex/" target="_blank" rel="noopener noreferrer">Page index</a> &middot; <a href="https://parquet.apache.org/docs/file-format/bloomfilter/" target="_blank" rel="noopener noreferrer">Bloom filter</a> &middot; <a href="https://github.com/apache/parquet-format/blob/master/src/main/thrift/parquet.thrift" target="_blank" rel="noopener noreferrer">parquet.thrift</a>
     <p class="byline">Created by Miles Cole &middot; <a href="https://milescole.dev" target="_blank" rel="noopener noreferrer">milescole.dev</a></p>
   </footer>
@@ -749,32 +778,196 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
 (function(){
   "use strict";
   /* ---------- Dataset ---------- */
-  var N=48;
+  var N=32;
   var REGIONS=["East","North","South","West"];
+  var CITIES=["NYC","SEA","AUS","CHI","DEN"];
+  var SKUS=["A1","B2","C3","D4"];
+  var ENVS=["prod","stage","dev"];
+  var TIERS=["gold","silver","bronze"];
+  var CHANNELS=["web","app","pos"];
+  var NAMES=["Ava","Ben","Cai","Dia","Eli","Fay"];
+  var ZIPS=[10001,98101,78701,60601,80202];
   var BASE_DAY=Math.round(Date.UTC(2026,2,1)/86400000);
-  var COLS=[
-    {key:"order_id",short:"id",phys:"INT64",logical:null,rep:"required",spark:"long",width:8},
-    {key:"order_date",short:"date",phys:"INT32",logical:"DATE",rep:"required",spark:"date",width:4},
-    {key:"region",short:"region",phys:"BYTE_ARRAY",logical:"STRING",rep:"required",spark:"string",width:null},
-    {key:"amount",short:"amt",phys:"DOUBLE",logical:null,rep:"optional",spark:"double",width:8}
+  var BASE_COLS=[
+    {key:"order_id",label:"order_id",short:"id",path:["order_id"],phys:"INT64",logical:null,rep:"required",spark:"long",width:8,tableCol:0,maxDef:0,maxRep:0},
+    {key:"order_date",label:"order_date",short:"date",path:["order_date"],phys:"INT32",logical:"DATE",rep:"required",spark:"date",width:4,tableCol:1,maxDef:0,maxRep:0},
+    {key:"region",label:"region",short:"region",path:["region"],phys:"BYTE_ARRAY",logical:"STRING",rep:"required",spark:"string",width:null,tableCol:2,maxDef:0,maxRep:0},
+    {key:"amount",label:"amount",short:"amt",path:["amount"],phys:"DOUBLE",logical:null,rep:"optional",spark:"double",width:8,tableCol:3,maxDef:1,maxRep:0,
+      defLegend:"1 = present, 0 = null"}
   ];
   var BASE_ROWS=[];
   for(var i=0;i<N;i++){
+    var ship=i%11===3?null:{city:i%7===2?null:CITIES[(i*3+1)%CITIES.length],tier:(i%3)+1};
+    var items=i%12===5?null:(i%10===6?[]:(i%3===0
+      ?[{sku:SKUS[i%4],qty:(i%4)+1},{sku:SKUS[(i+2)%4],qty:((i+1)%3)+1}]
+      :[{sku:SKUS[(i+1)%4],qty:(i%5)+1}]));
+    /* Map: includes null map (def=0), empty map {} (def=1), null map value (def=2), and present entries (def=3). */
+    var envVal=ENVS[(i*5+1)%3], tierVal=TIERS[(i*3+2)%3];
+    var tags=i%12===4?null:(i%11===6?{}:(i%5===2
+      ?{env:envVal,note:null}
+      :(i%2===0?{env:envVal,tier:tierVal}:{env:envVal})));
+    /* Variant: includes null data (def=0), missing shredded channel (def=2), and shredded channel + residual extras (def=3). */
+    var chName=i%10===7?null:CHANNELS[(i*5+2)%3];
+    var extras=i%4===0?{coupon:"SAVE10"}:(i%4===1?{retries:(i%3)+1}:(i%4===2?{vip:true}:{}));
+    var data=i%13===4?null:{channel:chName,extras:extras};
     BASE_ROWS.push({
       order_id:i+1,
       order_date:BASE_DAY+Math.floor(i/2),
       region:REGIONS[((i*7+Math.floor(i/5)*3+1)%13)%4],
-      amount:(i%9===4)?null:Math.round((((i*37)%90)+10+((i*13)%100)/100)*100)/100
+      amount:(i%9===4)?null:Math.round((((i*37)%90)+10+((i*13)%100)/100)*100)/100,
+      ship:ship,
+      items:items,
+      tags:tags,
+      user:(i%12===5?null:{
+        name:NAMES[i%NAMES.length],
+        addr:(i%9===3?null:{city:(i%7===2?null:CITIES[(i*3+1)%CITIES.length]),zip:ZIPS[(i*3+1)%ZIPS.length]})
+      }),
+      data:data
     });
   }
-  var RG_OPTS=[8,12,16,24,48], PG_OPTS=[4,6,8,12,24,48];
-  /* parquet.dictionary.page.size. The 1 MB default never fills in a 48-row file, so smaller
+  function scBtn(lf,label,activeLf,fullPath){
+    var pressed=!!(activeLf&&lf.split(",").every(function(x){return !!activeLf[+x];}));
+    return '<button type="button" class="subcol" data-subcol="'+lf+'" aria-pressed="'+pressed+'" title="Project '+esc(fullPath)+' (Cmd/Alt-click to combine)">'+esc(label)+'</button>';
+  }
+  function sf(lf,text,key){return '<span class="sf" data-lf="'+lf+'"'+(key?' data-sfk="'+esc(key)+'"':'')+'>'+esc(text)+'</span>';}
+  function activeTableCols(){
+    var out=BASE_COLS.map(function(c){return {key:c.key,sub:c.rep+" "+c.phys.toLowerCase()+(c.logical?" · "+c.logical:""),fmt:function(r){return fv(c,r[c.key]);},isNull:function(r){return r[c.key]===null;}};});
+    if(S.complex==="struct"){
+      out.push({key:"ship",sub:"optional struct<city, tier>",isNull:function(r){return r.ship===null;},
+        subHtml:function(a){return "optional struct&lt;"+scBtn("4","city",a,"ship.city")+", "+scBtn("5","tier",a,"ship.tier")+"&gt;";},
+        fmt:function(r){if(!r.ship)return "null";return "{city:"+(r.ship.city===null?"null":'"'+r.ship.city+'"')+", tier:"+r.ship.tier+"}";},
+        html:function(r){if(!r.ship)return "null";return "{"+sf("4","city:"+(r.ship.city===null?"null":'"'+r.ship.city+'"'))+", "+sf("5","tier:"+r.ship.tier)+"}";}});
+    }else if(S.complex==="array"){
+      out.push({key:"items",sub:"optional array<struct<sku, qty>>",isNull:function(r){return r.items===null;},
+        subHtml:function(a){return "optional array&lt;struct&lt;"+scBtn("4","sku",a,"items[].sku")+", "+scBtn("5","qty",a,"items[].qty")+"&gt;&gt;";},
+        fmt:function(r){if(!r.items)return "null";if(!r.items.length)return "[]";return "["+r.items.map(function(it){return "{sku:"+it.sku+",qty:"+it.qty+"}";}).join(", ")+"]";},
+        html:function(r){if(!r.items)return "null";if(!r.items.length)return "[]";return "["+r.items.map(function(it,idx){return '<span class="sf-el" data-lf="4,5" data-sfel="'+idx+'" title="Select items['+idx+'] (both sku and qty)">{'+sf("4","sku:"+it.sku,idx+":sku")+", "+sf("5","qty:"+it.qty,idx+":qty")+'}</span>';}).join(", ")+"]";}});
+    }else if(S.complex==="map"){
+      out.push({key:"tags",sub:"optional map<string, string>",isNull:function(r){return r.tags===null;},
+        fmt:function(r){if(!r.tags)return "null";var ks=Object.keys(r.tags);if(!ks.length)return "{}";return "{"+ks.map(function(k){return k+":"+(r.tags[k]===null?"null":'"'+r.tags[k]+'"');}).join(", ")+"}";},
+        html:function(r){if(!r.tags)return "null";var ks=Object.keys(r.tags);if(!ks.length)return "{}";return "{"+ks.map(function(k){return sf("4,5",k+":"+(r.tags[k]===null?"null":'"'+r.tags[k]+'"'),k);}).join(", ")+"}";}});
+    }else if(S.complex==="nested"){
+      out.push({key:"user",sub:"optional struct<name, addr: struct<city, zip>>",isNull:function(r){return r.user===null;},
+        subHtml:function(a){return "optional struct&lt;"+scBtn("4","name",a,"user.name")+", "+scBtn("5,6","addr",a,"user.addr")+": struct&lt;"+scBtn("5","city",a,"user.addr.city")+", "+scBtn("6","zip",a,"user.addr.zip")+"&gt;&gt;";},
+        fmt:function(r){if(!r.user)return "null";var a=r.user.addr;return "{name:\""+r.user.name+"\", addr:"+(a===null?"null":"{city:"+(a.city===null?"null":"\""+a.city+"\"")+", zip:"+a.zip+"}")+"}";},
+        html:function(r){if(!r.user)return "null";var a=r.user.addr;return "{"+sf("4",'name:"'+r.user.name+'"')+', <span class="sf" data-lf="5,6" data-sfgroup="1" title="Select whole addr struct (user.addr.city + user.addr.zip)">addr:</span>'+(a===null?sf("5,6","null"):"{"+sf("5","city:"+(a.city===null?"null":'"'+a.city+'"'))+", "+sf("6","zip:"+a.zip)+"}")+"}";}});
+    }else if(S.complex==="variant"){
+      out.push({key:"data",sub:"optional variant (unshredded)",isNull:function(r){return r.data===null;},
+        fmt:function(r){if(!r.data)return "null";var obj=Object.assign({},r.data.channel!==null?{channel:r.data.channel}:{},r.data.extras);return JSON.stringify(obj);},
+        html:function(r){if(!r.data)return "null";var parts=[];if(r.data.channel!==null)parts.push(sf("4,5",'"channel":"'+r.data.channel+'"',"channel"));Object.keys(r.data.extras).forEach(function(k){parts.push(sf("4,5",'"'+k+'":'+JSON.stringify(r.data.extras[k]),k));});return "{"+parts.join(", ")+"}";}});
+    }else if(S.complex==="variant_shred"){
+      out.push({key:"data",sub:"optional variant (shredded by channel)",isNull:function(r){return r.data===null;},
+        subHtml:function(a){return "optional variant (shredded by "+scBtn("6","channel",a,"data.channel")+")";},
+        fmt:function(r){if(!r.data)return "null";var obj=Object.assign({},r.data.channel!==null?{channel:r.data.channel}:{},r.data.extras);return JSON.stringify(obj);},
+        html:function(r){if(!r.data)return "null";var parts=[];if(r.data.channel!==null)parts.push(sf("6",'"channel":"'+r.data.channel+'"',"channel"));Object.keys(r.data.extras).forEach(function(k){parts.push(sf("4,5",'"'+k+'":'+JSON.stringify(r.data.extras[k]),k));});return "{"+parts.join(", ")+"}";}});
+    }
+    return out;
+  }
+  function activeLeafCols(){
+    var leaves=BASE_COLS.slice();
+    if(S.complex==="struct"){
+      leaves.push({key:"ship.city",label:"ship.city",short:"city",path:["ship","city"],phys:"BYTE_ARRAY",logical:"STRING",rep:"optional",spark:"string",width:null,tableCol:4,maxDef:2,maxRep:0,
+        defLegend:"2 = city present, 1 = city null (ship exists), 0 = ship struct null",
+        nullLabel:function(d){return d===0?"null (ship)":"null (city)";},
+        roleNote:"Nested leaf of <code>ship</code>. Because both <code>ship</code> and <code>city</code> are optional, definition levels range from 0 to 2 (2 bits).",
+        rowVal:function(r){return r.ship?r.ship.city:null;},
+        extract:function(rs){var vals=[],defs=[];rs.forEach(function(r){if(!r.ship){vals.push(null);defs.push(0);}else if(r.ship.city===null){vals.push(null);defs.push(1);}else{vals.push(r.ship.city);defs.push(2);}});return {vals:vals,defs:defs,reps:null};}});
+      leaves.push({key:"ship.tier",label:"ship.tier",short:"tier",path:["ship","tier"],phys:"INT32",logical:null,rep:"required",spark:"integer",width:4,tableCol:4,maxDef:1,maxRep:0,
+        defLegend:"1 = ship struct present (tier required), 0 = ship struct null",
+        nullLabel:function(){return "null (ship)";},
+        roleNote:"Nested leaf of <code>ship</code>. Even though <code>tier</code> is <code>required</code>, its parent struct is <code>optional</code>, so it still needs 1-bit definition levels.",
+        rowVal:function(r){return r.ship?r.ship.tier:null;},
+        extract:function(rs){var vals=[],defs=[];rs.forEach(function(r){if(!r.ship){vals.push(null);defs.push(0);}else{vals.push(r.ship.tier);defs.push(1);}});return {vals:vals,defs:defs,reps:null};}});
+    }else if(S.complex==="array"){
+      leaves.push({key:"items.list.element.sku",label:"items[].sku",short:"sku",path:["items","list","element","sku"],phys:"BYTE_ARRAY",logical:"STRING",rep:"required",spark:"string",width:null,tableCol:4,maxDef:2,maxRep:1,
+        defLegend:"2 = element present, 1 = empty list [], 0 = items list null",
+        repLegend:"0 = start of a new row, 1 = next element in the same row's list",
+        nullLabel:function(d){return d===1?"[] (empty)":"null (list)";},
+        roleNote:"Repeated leaf inside Parquet's 3-level <code>LIST</code> schema (<code>items → list → element → sku</code>). A page can store <strong>more values than rows</strong>; repetition levels mark where each row's array begins and continues.",
+        extract:function(rs){var vals=[],defs=[],reps=[];rs.forEach(function(r){if(!r.items){vals.push(null);defs.push(0);reps.push(0);}else if(!r.items.length){vals.push(null);defs.push(1);reps.push(0);}else{r.items.forEach(function(it,idx){vals.push(it.sku);defs.push(2);reps.push(idx===0?0:1);});}});return {vals:vals,defs:defs,reps:reps};}});
+      leaves.push({key:"items.list.element.qty",label:"items[].qty",short:"qty",path:["items","list","element","qty"],phys:"INT32",logical:null,rep:"required",spark:"integer",width:4,tableCol:4,maxDef:2,maxRep:1,
+        defLegend:"2 = element present, 1 = empty list [], 0 = items list null",
+        repLegend:"0 = start of a new row, 1 = next element in the same row's list",
+        nullLabel:function(d){return d===1?"[] (empty)":"null (list)";},
+        roleNote:"Second repeated leaf of <code>items</code>. Kept aligned with <code>items[].sku</code> by identical repetition and definition levels.",
+        extract:function(rs){var vals=[],defs=[],reps=[];rs.forEach(function(r){if(!r.items){vals.push(null);defs.push(0);reps.push(0);}else if(!r.items.length){vals.push(null);defs.push(1);reps.push(0);}else{r.items.forEach(function(it,idx){vals.push(it.qty);defs.push(2);reps.push(idx===0?0:1);});}});return {vals:vals,defs:defs,reps:reps};}});
+    }else if(S.complex==="map"){
+      leaves.push({key:"tags.key_value.key",label:"tags.key",short:"mkey",path:["tags","key_value","key"],phys:"BYTE_ARRAY",logical:"STRING",rep:"required",spark:"string",width:null,tableCol:4,maxDef:2,maxRep:1,
+        defLegend:"2 = map entry present (keys are always required), 1 = empty map {}, 0 = tags map null",
+        repLegend:"0 = start of a new row, 1 = next key-value pair in the same row's map",
+        nullLabel:function(d){return d===1?"{} (empty)":"null (map)";},
+        roleNote:"<strong>Map keys chunk:</strong> Parquet stores a <code>MAP</code> as a repeated <code>key_value</code> list — <em>not</em> one column per key. Keys are always <code>REQUIRED</code> (<code>max_def = 2</code>), and every key across every row lands in this single chunk.",
+        extract:function(rs){var vals=[],defs=[],reps=[];rs.forEach(function(r){if(!r.tags){vals.push(null);defs.push(0);reps.push(0);}else{var ks=Object.keys(r.tags);if(!ks.length){vals.push(null);defs.push(1);reps.push(0);}else{ks.forEach(function(k,idx){vals.push(k);defs.push(2);reps.push(idx===0?0:1);});}}});return {vals:vals,defs:defs,reps:reps};}});
+      leaves.push({key:"tags.key_value.value",label:"tags.value",short:"mval",path:["tags","key_value","value"],phys:"BYTE_ARRAY",logical:"STRING",rep:"optional",spark:"string",width:null,tableCol:4,maxDef:3,maxRep:1,
+        defLegend:"3 = value present, 2 = key present with null value, 1 = empty map {}, 0 = tags map null",
+        repLegend:"0 = start of a new row, 1 = next key-value pair in the same row's map",
+        nullLabel:function(d){return d===2?"null (value)":(d===1?"{} (empty)":"null (map)");},
+        roleNote:"<strong>Map values chunk:</strong> because values are optional inside a repeated group inside an optional map, definition levels reach <strong>max = 3</strong> (distinguishing null map, empty <code>{}</code>, null entry value, and present value). Values from <em>all</em> keys share this chunk, so min/max mixes values across keys.",
+        extract:function(rs){var vals=[],defs=[],reps=[];rs.forEach(function(r){if(!r.tags){vals.push(null);defs.push(0);reps.push(0);}else{var ks=Object.keys(r.tags);if(!ks.length){vals.push(null);defs.push(1);reps.push(0);}else{ks.forEach(function(k,idx){var v=r.tags[k];vals.push(v);defs.push(v===null?2:3);reps.push(idx===0?0:1);});}}});return {vals:vals,defs:defs,reps:reps};}});
+    }else if(S.complex==="nested"){
+      leaves.push({key:"user.name",label:"user.name",short:"uname",path:["user","name"],phys:"BYTE_ARRAY",logical:"STRING",rep:"required",spark:"string",width:null,tableCol:4,maxDef:1,maxRep:0,
+        defLegend:"1 = user struct present (name required), 0 = user struct null",
+        nullLabel:function(){return "null (user)";},
+        roleNote:"Top-level leaf of <code>user</code>. Even though <code>name</code> is <code>required</code>, its parent struct is <code>optional</code>, so it needs 1-bit definition levels (<code>max_def = 1</code>).",
+        rowVal:function(r){return r.user?r.user.name:null;},
+        extract:function(rs){var vals=[],defs=[];rs.forEach(function(r){if(!r.user){vals.push(null);defs.push(0);}else{vals.push(r.user.name);defs.push(1);}});return {vals:vals,defs:defs,reps:null};}});
+      leaves.push({key:"user.addr.city",label:"user.addr.city",short:"ucity",path:["user","addr","city"],phys:"BYTE_ARRAY",logical:"STRING",rep:"optional",spark:"string",width:null,tableCol:4,maxDef:3,maxRep:0,
+        defLegend:"3 = city present, 2 = city null (addr exists), 1 = addr struct null (user exists), 0 = user struct null",
+        nullLabel:function(d){return d===0?"null (user)":(d===1?"null (addr)":"null (city)");},
+        roleNote:"<strong>Nested struct leaf (<code>max_def = 3</code>):</strong> three optional levels (<code>user → addr → city</code>) produce 4 definition levels (0–3, packed at 2 bits) so Parquet knows <em>which</em> level was null without storing any struct pointers.",
+        rowVal:function(r){return r.user&&r.user.addr?r.user.addr.city:null;},
+        extract:function(rs){var vals=[],defs=[];rs.forEach(function(r){if(!r.user){vals.push(null);defs.push(0);}else if(!r.user.addr){vals.push(null);defs.push(1);}else if(r.user.addr.city===null){vals.push(null);defs.push(2);}else{vals.push(r.user.addr.city);defs.push(3);}});return {vals:vals,defs:defs,reps:null};}});
+      leaves.push({key:"user.addr.zip",label:"user.addr.zip",short:"uzip",path:["user","addr","zip"],phys:"INT32",logical:null,rep:"required",spark:"integer",width:4,tableCol:4,maxDef:2,maxRep:0,
+        defLegend:"2 = addr present (zip required), 1 = addr struct null (user exists), 0 = user struct null",
+        nullLabel:function(d){return d===0?"null (user)":"null (addr)";},
+        roleNote:"Second leaf inside nested <code>user.addr</code>. Because <code>zip</code> is <code>required</code> inside two optional structs (<code>user → addr</code>), <code>max_def = 2</code>. Stored in its own chunk so queries for <code>user.addr.city</code> skip it completely.",
+        rowVal:function(r){return r.user&&r.user.addr?r.user.addr.zip:null;},
+        extract:function(rs){var vals=[],defs=[];rs.forEach(function(r){if(!r.user){vals.push(null);defs.push(0);}else if(!r.user.addr){vals.push(null);defs.push(1);}else{vals.push(r.user.addr.zip);defs.push(2);}});return {vals:vals,defs:defs,reps:null};}});
+    }else if(S.complex==="variant"){
+      leaves.push({key:"data.metadata",label:"data.metadata",short:"vmeta",path:["data","metadata"],phys:"BYTE_ARRAY",logical:null,rep:"required",spark:"binary",width:null,tableCol:4,maxDef:1,maxRep:0,
+        defLegend:"1 = data present, 0 = data null",
+        nullLabel:function(){return "null (variant)";},
+        roleNote:"<strong>Unshredded Variant metadata:</strong> binary dictionary mapping <em>every</em> field name in the row (including <code>channel</code>) to an integer ID so keys aren't repeated as strings inside <code>data.value</code>.",
+        extract:function(rs){var vals=[],defs=[];rs.forEach(function(r){if(!r.data){vals.push(null);defs.push(0);}else{var ks=(r.data.channel!==null?["channel"]:[]).concat(Object.keys(r.data.extras));vals.push("keys["+ks.join(",")+"]");defs.push(1);}});return {vals:vals,defs:defs,reps:null};}});
+      leaves.push({key:"data.value",label:"data.value",short:"vval",path:["data","value"],phys:"BYTE_ARRAY",logical:null,rep:"required",spark:"binary",width:null,tableCol:4,maxDef:1,maxRep:0,
+        defLegend:"1 = data present, 0 = data null",
+        nullLabel:function(){return "null (variant)";},
+        roleNote:"<strong>Unshredded Variant value:</strong> opaque binary Variant encoding the <em>entire</em> object per row (<code>channel</code> plus any extra keys). Because fields aren't shredded into typed columns, readers cannot use footer min/max, dictionaries, or <code>ColumnIndex</code> to prune on <code>data.channel</code> — check <strong>Shredded</strong> above the table to compare!",
+        extract:function(rs){var vals=[],defs=[];rs.forEach(function(r){if(!r.data){vals.push(null);defs.push(0);}else{var obj=Object.assign({},r.data.channel!==null?{channel:r.data.channel}:{},r.data.extras);vals.push(JSON.stringify(obj));defs.push(1);}});return {vals:vals,defs:defs,reps:null};}});
+    }else if(S.complex==="variant_shred"){
+      leaves.push({key:"data.metadata",label:"data.metadata",short:"vmeta",path:["data","metadata"],phys:"BYTE_ARRAY",logical:null,rep:"required",spark:"binary",width:null,tableCol:4,maxDef:1,maxRep:0,
+        defLegend:"1 = data present, 0 = data null",
+        nullLabel:function(){return "null (variant)";},
+        roleNote:"<strong>Variant metadata:</strong> binary dictionary mapping unshredded field names (<code>coupon</code>, <code>retries</code>, <code>vip</code>) to integer IDs. Nearly identical across rows, so dictionary + RLE compresses it down to a few bytes.",
+        extract:function(rs){var vals=[],defs=[];rs.forEach(function(r){if(!r.data){vals.push(null);defs.push(0);}else{var ks=Object.keys(r.data.extras);vals.push(ks.length?"keys["+ks.join(",")+"]":"keys[]");defs.push(1);}});return {vals:vals,defs:defs,reps:null};}});
+      leaves.push({key:"data.value",label:"data.value",short:"vval",path:["data","value"],phys:"BYTE_ARRAY",logical:null,rep:"optional",spark:"binary",width:null,tableCol:4,maxDef:2,maxRep:0,
+        defLegend:"2 = unshredded extra keys present, 1 = no extra keys (all fields shredded), 0 = data null",
+        nullLabel:function(d){return d===1?"empty residual":"null (variant)";},
+        roleNote:"<strong>Variant residual value:</strong> compact binary Variant holding only evolving, unshredded fields (<code>coupon</code>, <code>retries</code>, <code>vip</code>). Rows with only <code>channel</code> store null here — zero value bytes.",
+        extract:function(rs){var vals=[],defs=[];rs.forEach(function(r){if(!r.data){vals.push(null);defs.push(0);}else{var ks=Object.keys(r.data.extras);if(!ks.length){vals.push(null);defs.push(1);}else{vals.push(JSON.stringify(r.data.extras));defs.push(2);}}});return {vals:vals,defs:defs,reps:null};}});
+      leaves.push({key:"data.typed_value.channel.typed_value",label:"data.channel",short:"vchan",path:["data","typed_value","channel","typed_value"],phys:"BYTE_ARRAY",logical:"STRING",rep:"optional",spark:"string",width:null,tableCol:4,maxDef:3,maxRep:0,
+        defLegend:"3 = shredded channel present, 2 = channel missing/null, 1 = typed_value null, 0 = data null",
+        nullLabel:function(d){return d===2?"missing key":(d===1?"null (obj)":"null (variant)");},
+        roleNote:"<strong>Shredded Variant field:</strong> per <code>VariantShredding.md</code>, each shredded object field is a <code>REQUIRED</code> group holding a typed leaf (<code>typed_value</code>) and an optional untyped fallback <code>value</code> (omitted here because all values of <code>channel</code> are strings). Queries on <code>data.channel</code> read only this chunk and skip <code>data.metadata</code> and <code>data.value</code> completely.",
+        rowVal:function(r){return r.data?r.data.channel:null;},
+        extract:function(rs){var vals=[],defs=[];rs.forEach(function(r){if(!r.data){vals.push(null);defs.push(0);}else if(r.data.channel===null){vals.push(null);defs.push(2);}else{vals.push(r.data.channel);defs.push(3);}});return {vals:vals,defs:defs,reps:null};}});
+    }
+    return leaves;
+  }
+  function extractLeaf(col,rs){
+    if(col.extract)return col.extract(rs);
+    var vals=rs.map(function(r){return r[col.key];});
+    var defs=col.maxDef?vals.map(function(v){return v===null?0:1;}):null;
+    return {vals:vals,defs:defs,reps:null};
+  }
+  var RG_OPTS=[8,12,16,32], PG_OPTS=[4,8,16,32];
+  /* parquet.dictionary.page.size. The 1 MB default never fills in a 32-row file, so smaller
      caps are offered to show what happens when a dictionary overflows. */
   var CAP_OPTS=[1048576,48,32,24,16];
   var RATIO={UNCOMPRESSED:1,SNAPPY:0.8,ZSTD:0.65};
   var CREATED_BY="parquet-mr version 1.13.1";
   var SPARK_VERSION="3.5.0";
-  var S={rg:16,pg:8,codec:"SNAPPY",dict:true,dictCap:1048576,sort:false,pageIndex:true,bloom:false,v2:false};
+  var S={rg:16,pg:8,codec:"SNAPPY",dict:true,dictCap:1048576,sort:false,pageIndex:true,bloom:false,v2:false,complex:"struct"};
   var ANIM=(new URLSearchParams(window.location.search).get("anim")==="0")?0:520;
   var F=null, selected=null, hovered=null, qState={}, activeQuery="region", busy=false, runToken=0;
 
@@ -788,7 +981,7 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
     if(v===null||v===undefined)return "null";
     if(col.key==="order_date")return quote?'"'+isoDate(v)+'"':isoDate(v);
     if(col.key==="amount")return v.toFixed(2);
-    if(col.key==="region")return quote?'"'+v+'"':v;
+    if(col.phys==="BYTE_ARRAY")return quote?'"'+v+'"':v;
     return String(v);
   }
   function vsize(col,v){ if(v===null||v===undefined)return 0; return col.width||String(v).length; }
@@ -833,7 +1026,7 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
     }
     return {bi:bi,hits:hits,maybe:hits.every(function(x){return x.set;})};
   }
-  var bloomProbeVal=37;
+  var bloomProbeVal=27;
   function varintBytes(n){n=Math.abs(Math.floor(n));var b=1;while(n>=128){n=Math.floor(n/128);b++;}return b;}
   function zigzag(n){return n>=0?n*2:(-n)*2-1;}
   /* PARQUET_2_0 fallback encodings (DefaultV2ValuesWriterFactory in parquet-java):
@@ -915,31 +1108,28 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
     if(S.sort){
       rows.sort(function(a,b){return a.region<b.region?-1:a.region>b.region?1:a.order_id-b.order_id;});
     }
-    var f={rows:rows,rgs:[],nodes:{},order:[],ci:[],oi:[],bloom:[]};
+    var leaves=activeLeafCols(), tcols=activeTableCols();
+    var f={rows:rows,leaves:leaves,tcols:tcols,rgs:[],nodes:{},order:[],ci:[],oi:[],bloom:[]};
     var off=0;
     function seg(node){node.offset=off;off+=node.size;f.order.push(node);f.nodes[node.id]=node;return node;}
     seg({id:"magic-head",type:"magic",size:4});
     for(var r=0,first=0;first<N;r++,first+=S.rg){
       var count=Math.min(S.rg,N-first);
+      var rgRows=rows.slice(first,first+count);
       var rg={id:"rg"+r,type:"rg",index:r,first:first,count:count,chunks:[],offset:off};
       f.nodes[rg.id]=rg;
-      COLS.forEach(function(col,ci){
-        var vals=rows.slice(first,first+count).map(function(row){return row[col.key];});
+      leaves.forEach(function(col,ci){
+        var ex=extractLeaf(col,rgRows);
+        var vals=ex.vals;
         var nonNull=vals.filter(function(v){return v!==null;});
         var plainBytes=plainSize(col,nonNull);
         var ndvSeen={};nonNull.forEach(function(v){ndvSeen[String(v)]=1;});
-        /* parquet-java FallbackValuesWriter, simulated page by page:
-           - every value goes into the dictionary; once the dictionary's bytes exceed
-             parquet.dictionary.page.size, the writer falls back to PLAIN immediately;
-           - when the first page is flushed, dictionary + indices must be smaller than PLAIN
-             (isCompressionSatisfying), otherwise that page is re-encoded PLAIN;
-           - pages already flushed with the dictionary stay that way, and the dictionary page is
-             written only if at least one page used it. The in-progress page and all later
-             pages are PLAIN, so one chunk can mix both encodings. */
         var fbEncoding=fallbackEnc(col);
-        var dictVals=[],dictIdx={},dictBytes=0,mode=S.dict?"dict":"fallback",fb=null,pageEnc=[];
+        var dictVals=[],dictIdx={},dictBytes=0,mode=S.dict?"dict":"fallback",fb=null,pageEnc=[],pageSlices=[];
         for(var q0=0,kk=0;q0<count;q0+=S.pg,kk++){
-          var pvv=vals.slice(q0,q0+S.pg), nnv=pvv.filter(function(v){return v!==null;});
+          var pRows=rgRows.slice(q0,q0+S.pg), pex=extractLeaf(col,pRows);
+          pageSlices.push({rows:pRows.length,first:first+q0,pex:pex});
+          var nnv=pex.vals.filter(function(v){return v!==null;});
           if(mode!=="dict"){pageEnc.push({dict:false});continue;}
           var ix=[],crossed=false;
           for(var vi=0;vi<nnv.length;vi++){
@@ -956,7 +1146,7 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
           var pbw=bitWidth(dictVals.length), penc=hybrid(ix,pbw);
           if(kk===0){
             var fb0=encodeFallback(col,nnv), cand=1+penc.bytes+dictBytes;
-            if(!(cand<fb0.bytes)){
+            if(!nnv.length||!(cand<fb0.bytes)){
               mode="fallback";
               fb={kind:"first-size",page:0,entries:dictVals.length,dictBytes:dictBytes,cand:cand,raw:fb0.bytes,enc:fbEncoding};
               pageEnc.push({dict:false,fallbackHere:true});continue;
@@ -967,7 +1157,7 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
         var useDict=pageEnc.some(function(e){return e.dict;});
         var allDict=useDict&&pageEnc.every(function(e){return e.dict;});
         var dictPlain=useDict?plainSize(col,dictVals):0;
-        var ch={id:rg.id+"-c"+ci,type:"chunk",rg:rg,col:col,ci:ci,first:first,count:count,vals:vals,
+        var ch={id:rg.id+"-c"+ci,type:"chunk",rg:rg,col:col,ci:ci,first:first,count:count,numValues:vals.length,vals:vals,
           useDict:useDict,allDict:allDict,fb:fb,dictVals:useDict?dictVals:null,
           plainBytes:plainBytes,dictCount:dictVals.length,ndv:Object.keys(ndvSeen).length,
           offset:off,pages:[],stats:minMax(vals)};
@@ -975,27 +1165,29 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
         if(useDict){
           ch.dictPage=seg({id:ch.id+"-dict",type:"dict",chunk:ch,header:19,bodyU:dictPlain,body:comp(dictPlain),size:19+comp(dictPlain)});
         }
-        for(var p0=0,k=0;p0<count;p0+=S.pg,k++){
-          var pv=vals.slice(p0,p0+S.pg);
-          var nn=pv.filter(function(v){return v!==null;});
-          var defLevels=col.rep==="optional"?pv.map(function(v){return v===null?0:1;}):null;
-          var defEnc=defLevels?hybrid(defLevels,1):null;
-          /* V1 prefixes RLE definition levels with a 4-byte length and compresses levels + values together.
-             V2 puts definition_levels_byte_length in the header and leaves levels uncompressed. */
+        pageSlices.forEach(function(sl,k){
+          var pv=sl.pex.vals, nn=pv.filter(function(v){return v!==null;});
+          var defLevels=sl.pex.defs, repLevels=sl.pex.reps;
+          var defBw=col.maxDef?bitWidth(col.maxDef+1):0, repBw=col.maxRep?bitWidth(col.maxRep+1):0;
+          var defEnc=defLevels?hybrid(defLevels,defBw):null;
+          var repEnc=repLevels?hybrid(repLevels,repBw):null;
           var defBytes=defLevels?(S.v2?defEnc.bytes:4+defEnc.bytes):0;
+          var repBytes=repLevels?(S.v2?repEnc.bytes:4+repEnc.bytes):0;
           var pe=pageEnc[k], valBytes, fbInfo=null, pageEncoding;
           if(pe.dict){valBytes=1+pe.enc.bytes;pageEncoding=dictDataEnc();}
           else{fbInfo=encodeFallback(col,nn);valBytes=fbInfo.bytes;pageEncoding=fbInfo.enc;}
           var st=minMax(pv);
           var header=(S.v2?26:21)+statBytes(col,st);
-          var bodyU=defBytes+valBytes;
+          var bodyU=repBytes+defBytes+valBytes;
           var valComp=comp(valBytes);
-          var body=S.v2?(defBytes+valComp):comp(bodyU);
-          ch.pages.push(seg({id:ch.id+"-p"+k,type:"page",chunk:ch,index:k,first:first+p0,count:pv.length,vals:pv,
-            defLevels:defLevels,defEnc:defEnc,defBytes:defBytes,isDict:!!pe.dict,idx:pe.dict?pe.idx:null,enc:pe.dict?pe.enc:null,bw:pe.dict?pe.bw:null,
+          var body=S.v2?(repBytes+defBytes+valComp):comp(bodyU);
+          ch.pages.push(seg({id:ch.id+"-p"+k,type:"page",chunk:ch,index:k,first:sl.first,count:sl.rows,numValues:pv.length,vals:pv,
+            defLevels:defLevels,defEnc:defEnc,defBytes:defBytes,defBw:defBw,
+            repLevels:repLevels,repEnc:repEnc,repBytes:repBytes,repBw:repBw,
+            isDict:!!pe.dict,idx:pe.dict?pe.idx:null,enc:pe.dict?pe.enc:null,bw:pe.dict?pe.bw:null,
             fbInfo:fbInfo,fallbackHere:!!pe.fallbackHere,afterFallback:!pe.dict&&!!fb&&k>=fb.page,valBytes:valBytes,valComp:valComp,
             encoding:pageEncoding,header:header,bodyU:bodyU,body:body,size:header+body,stats:st}));
-        }
+        });
         ch.size=off-ch.offset;
         ch.uncompressed=(ch.dictPage?ch.dictPage.header+ch.dictPage.bodyU:0)+ch.pages.reduce(function(s,pg){return s+pg.header+pg.bodyU;},0);
         rg.chunks.push(ch);
@@ -1025,8 +1217,8 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
         f.bloom.push(ch.bloom);
       });
     }
-    var sparkSchema=JSON.stringify({type:"struct",fields:COLS.map(function(c){return {name:c.key,type:c.spark,nullable:c.rep==="optional",metadata:{}};})});
-    var schemaBytes=14+"spark_schema".length+COLS.reduce(function(s,c){return s+10+c.key.length+(c.logical?6:0);},0)+3+COLS.length*3;
+    var sparkSchema=JSON.stringify({type:"struct",fields:tcols.map(function(c){return {name:c.key,type:c.sub,nullable:true,metadata:{}};})});
+    var schemaBytes=14+"spark_schema".length+leaves.reduce(function(s,c){return s+10+c.key.length+(c.logical?6:0)+(c.path.length>1?12:0);},0)+3+leaves.length*3;
     var rgBytes=f.rgs.reduce(function(s,rg){
       return s+14+rg.chunks.reduce(function(t,ch){
         return t+48+ch.col.key.length+statBytes(ch.col,ch.stats)+(ch.col.phys!=="BYTE_ARRAY"?statBytes(ch.col,ch.stats)-6:0)+(ch.useDict?8:0)+(S.pageIndex?16:0)+(ch.bloom?8:0)+3+(ch.col.rep==="optional"?1:0)+encodingStats(ch).length*5;
@@ -1064,7 +1256,7 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
     var bodies=F.order.filter(function(n){return n.type==="page"||n.type==="dict";}).reduce(function(s,n){return s+n.body;},0);
     var plainAll=F.rgs.reduce(function(s,rg){return s+rg.chunks.reduce(function(t,c){return t+c.plainBytes;},0);},0);
     el("fileStats").innerHTML=
-      statTile("File size",fmtB(F.total),"hot",num(N)+" rows · 4 columns")+
+      statTile("File size",fmtB(F.total),"hot",num(N)+" rows · "+F.tcols.length+" cols ("+F.leaves.length+" leaf chunks)")+
       statTile("Row groups",String(F.rgs.length),"",S.rg+" rows each")+
       statTile("Column chunks",String(chunks),"","row groups × columns")+
       statTile("Pages",pages+" + "+dicts,"","data + dictionary")+
@@ -1154,7 +1346,7 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
       r+=nb(rg,"rghead",'Row group '+rg.index+' <span class="sz">rows '+rg.first+'–'+(rg.first+rg.count-1)+' · '+fmtB(rg.size)+'</span>');
       rg.chunks.forEach(function(ch){
         r+='<div class="chunk'+(selected===ch.id?" sel":"")+(qState[ch.id]==="skip"?" q-skip":"")+'" data-area="'+ch.id+'">';
-        r+=nb(ch,"chead",esc(ch.col.key)+'<span class="sz">'+fmtB(ch.size)+'</span>');
+        r+=nb(ch,"chead",esc(ch.col.label)+'<span class="sz">'+fmtB(ch.size)+'</span>');
         r+='<div class="pages">';
         if(ch.dictPage)r+=nb(ch.dictPage,"pg dict","dict");
         ch.pages.forEach(function(pg){r+=nb(pg,"pg"+(ch.useDict&&!pg.isDict?" fbpg":""),"p"+pg.index);});
@@ -1247,7 +1439,7 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
     if(ch.useDict){if(S.v2)e.push("PLAIN");e.push(dictDataEnc());}
     if(!ch.allDict){var fe=fallbackEnc(ch.col);if(e.indexOf(fe)<0)e.push(fe);}
     if(!S.v2)e.push("BIT_PACKED");
-    if(ch.col.rep==="optional")e.push("RLE");
+    if(ch.col.maxDef>0||ch.col.maxRep>0)e.push("RLE");
     return e;
   }
   function encodingStats(ch){
@@ -1311,7 +1503,7 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
   }
   var footerExpandedRgs={}, footerExpandedChunks={}, footerFocusAnchor=null;
   function chunkThriftObj(ch){
-    var md={type:ch.col.phys,encodings:encList(ch),path_in_schema:['"'+ch.col.key+'"'],codec:S.codec,num_values:ch.count,
+    var md={type:ch.col.phys,encodings:encList(ch),path_in_schema:ch.col.path.map(function(p){return '"'+p+'"';}),codec:S.codec,num_values:ch.numValues,
       total_uncompressed_size:ch.uncompressed,total_compressed_size:ch.size,data_page_offset:{__ptr:ch.pages[0].id,v:ch.pages[0].offset}};
     if(ch.dictPage)md.dictionary_page_offset={__ptr:ch.dictPage.id,v:ch.dictPage.offset};
     md.statistics=statsObj(ch.col,ch.stats);
@@ -1372,7 +1564,8 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
       return ptrBtn(p.id,"p"+p.index+" · "+p.encoding+" · "+fmtB(p.size));
     })).join("");
     return head("column chunk",esc(ch.col.key)+" · row group "+ch.rg.index,ch)+
-      '<p>All <strong>'+ch.count+'</strong> values of <code>'+esc(ch.col.key)+'</code> for row group '+ch.rg.index+'. Like a row group, a column chunk has <strong>no framing header of its own</strong> on disk — these '+fmtB(ch.size)+' are purely '+(ch.dictPage?'its dictionary page followed by its data pages':'its data pages')+' written back to back.</p>'+encNote+
+      '<p>All <strong>'+ch.numValues+'</strong> value'+(ch.numValues===1?'':'s')+(ch.col.maxRep?' (across '+ch.count+' rows)':'')+' of <code>'+esc(ch.col.key)+'</code> for row group '+ch.rg.index+'. Like a row group, a column chunk has <strong>no framing header of its own</strong> on disk — these '+fmtB(ch.size)+' are purely '+(ch.dictPage?'its dictionary page followed by its data pages':'its data pages')+' written back to back.</p>'+encNote+
+      (ch.col.roleNote?'<p class="note">'+ch.col.roleNote+'</p>':'')+
       '<h4>Pages in this chunk (byte order)</h4>'+
       '<div class="ptr-list">'+pagePtrs+'</div>'+
       '<h4>Footer reference: FileMetaData.row_groups['+ch.rg.index+'].columns['+ch.ci+']</h4>'+
@@ -1408,7 +1601,7 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
   }
   function inspPage(pg){
     var ch=pg.chunk, col=ch.col;
-    var bar='<div class="minibar" aria-hidden="true"><span class="mh" style="flex:'+pg.header+' 1 0">header '+pg.header+'</span>'+(pg.defBytes?'<span style="flex:'+pg.defBytes+' 1 0">def '+pg.defBytes+(S.v2?' raw':'')+'</span>':'')+'<span class="mv" style="flex:'+pg.valBytes+' 1 0">values '+pg.valBytes+'</span></div>';
+    var bar='<div class="minibar" aria-hidden="true"><span class="mh" style="flex:'+pg.header+' 1 0">header '+pg.header+'</span>'+(pg.repBytes?'<span class="mr" style="flex:'+pg.repBytes+' 1 0">rep '+pg.repBytes+(S.v2?' raw':'')+'</span>':'')+(pg.defBytes?'<span style="flex:'+pg.defBytes+' 1 0">def '+pg.defBytes+(S.v2?' raw':'')+'</span>':'')+'<span class="mv" style="flex:'+pg.valBytes+' 1 0">values '+pg.valBytes+'</span></div>';
     var compText=S.codec==="UNCOMPRESSED"
       ?'.'
       :(S.v2
@@ -1417,23 +1610,28 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
     var h=head(S.v2?"data page v2":"data page","Page "+pg.index+" · "+esc(col.key)+" · row group "+ch.rg.index,pg)+
       '<p>Rows '+pg.first+'–'+(pg.first+pg.count-1)+' of <code>'+esc(col.key)+'</code>. This is the smallest unit a reader decompresses and decodes. The uncompressed Thrift header is followed by the body'+compText+'</p>'+
       '<h4>Layout (uncompressed bytes)</h4>'+bar+
-      '<div class="mbkey"><span>header = PageHeader</span>'+(pg.defBytes?'<span>def = definition levels'+(S.v2?' (uncompressed)':'')+'</span>':'')+'<span>values = '+pg.encoding+'</span><span>no repetition levels: the schema is flat</span></div>';
+      '<div class="mbkey"><span>header = PageHeader</span>'+(pg.repBytes?'<span>rep = repetition levels'+(S.v2?' (uncompressed)':'')+'</span>':'')+(pg.defBytes?'<span>def = definition levels'+(S.v2?' (uncompressed)':'')+'</span>':'')+'<span>values = '+pg.encoding+'</span>'+(pg.repBytes?'':'<span>no repetition levels</span>')+'</div>';
     if(S.v2){
-      var dph2={num_values:pg.count,num_nulls:pg.stats.nulls,num_rows:pg.count,encoding:pg.encoding,
-        definition_levels_byte_length:pg.defBytes,repetition_levels_byte_length:0,is_compressed:S.codec!=="UNCOMPRESSED",statistics:statsObj(col,pg.stats)};
+      var dph2={num_values:pg.numValues,num_nulls:pg.stats.nulls,num_rows:pg.count,encoding:pg.encoding,
+        definition_levels_byte_length:pg.defBytes,repetition_levels_byte_length:pg.repBytes,is_compressed:S.codec!=="UNCOMPRESSED",statistics:statsObj(col,pg.stats)};
       h+='<h4>PageHeader</h4>'+thrift("PageHeader",{type:"DATA_PAGE_V2",uncompressed_page_size:pg.bodyU,compressed_page_size:pg.body,crc:{__n:"CRC32 of the page bytes"},data_page_header_v2:dph2})+
         '<p><code>DATA_PAGE_V2</code> stores exact <code>num_rows</code>, <code>num_nulls</code>, and level byte lengths in the header, so readers can skip the level bytes or count nulls without decoding the body. <code>is_compressed</code> can be set per page if compression would expand a small page.</p>';
     }else{
-      var dph={num_values:pg.count,encoding:pg.encoding,definition_level_encoding:col.rep==="optional"?"RLE":"BIT_PACKED",repetition_level_encoding:"BIT_PACKED",statistics:statsObj(col,pg.stats)};
+      var dph={num_values:pg.numValues,encoding:pg.encoding,definition_level_encoding:col.maxDef?"RLE":"BIT_PACKED",repetition_level_encoding:col.maxRep?"RLE":"BIT_PACKED",statistics:statsObj(col,pg.stats)};
       h+='<h4>PageHeader</h4>'+thrift("PageHeader",{type:"DATA_PAGE",uncompressed_page_size:pg.bodyU,compressed_page_size:pg.body,crc:{__n:"CRC32 of the page bytes"},data_page_header:dph})+
-        '<p><code>crc</code> is written because <code>parquet.page.write-checksum.enabled</code> defaults to true. A level encoding of <code>BIT_PACKED</code> means that level stream is empty: its max level is 0, so no bytes are written for it.</p>';
+        '<p><code>crc</code> is written because <code>parquet.page.write-checksum.enabled</code> defaults to true.'+((!col.maxDef||!col.maxRep)?' A level encoding of <code>BIT_PACKED</code> means that level stream is empty: its max level is 0, so no bytes are written for it.':'')+'</p>';
+    }
+    if(pg.repLevels){
+      h+='<h4>Repetition levels (max = '+col.maxRep+')</h4><div class="chips">'+pg.repLevels.map(function(l){return '<span class="chip'+(l?' idx':'')+'">'+l+'</span>';}).join("")+'</div>'+
+        '<p>'+col.repLegend+'. Encoded with the RLE/bit-packed hybrid at '+plural(pg.repBw,"bit")+' each: '+pg.repEnc.bytes+' B'+(S.v2?' (uncompressed; byte length is in the V2 header)':' plus a 4-byte length')+'. This page stores <strong>'+pg.numValues+' entries</strong> across <strong>'+pg.count+' rows</strong>.</p>'+
+        rleVisualHtml(pg.repEnc.runs,pg.repBw,null);
     }
     if(pg.defLevels){
-      h+='<h4>Definition levels</h4><div class="chips">'+pg.defLevels.map(function(l){return '<span class="chip'+(l?'':' null')+'">'+l+'</span>';}).join("")+'</div>'+
-        '<p>1 = value present, 0 = null. Encoded with the RLE/bit-packed hybrid at 1 bit each: '+pg.defEnc.bytes+' B'+(S.v2?' (no 4-byte length prefix — the length is in the V2 header, and the bytes stay uncompressed)':' plus a 4-byte length')+'. Nulls take <em>no</em> space in the values section. Only the '+pg.vals.filter(function(v){return v!==null;}).length+' present values are written.</p>'+
-        rleVisualHtml(pg.defEnc.runs,1,null);
+      h+='<h4>Definition levels (max = '+col.maxDef+')</h4><div class="chips">'+pg.defLevels.map(function(l){return '<span class="chip'+(l===col.maxDef?'':' null')+'">'+l+'</span>';}).join("")+'</div>'+
+        '<p>'+col.defLegend+'. Encoded with the RLE/bit-packed hybrid at '+plural(pg.defBw,"bit")+' each: '+pg.defEnc.bytes+' B'+(S.v2?' (no 4-byte length prefix — the length is in the V2 header, and the bytes stay uncompressed)':' plus a 4-byte length')+'. Only the '+pg.vals.filter(function(v){return v!==null;}).length+' present value'+(pg.vals.filter(function(v){return v!==null;}).length===1?'':'s')+' (def = '+col.maxDef+') are written in the values section.</p>'+
+        rleVisualHtml(pg.defEnc.runs,pg.defBw,null);
     }else{
-      h+='<h4>Definition levels</h4><p><code>'+esc(col.key)+'</code> is <code>required</code>, so the page skips definition levels entirely. There are no nulls to track.</p>';
+      h+='<h4>Definition levels</h4><p><code>'+esc(col.key)+'</code> is <code>required</code> (max def = 0), so the page skips definition levels entirely.</p>';
     }
     if(pg.idx){
       var pick=activeDictPick&&activeDictPick.pageId===pg.id?activeDictPick:null;
@@ -1442,8 +1640,12 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
         return '<button type="button" class="'+cls+'" data-dpos="'+i+'" data-dcode="'+ix+'" title="Index '+ix+' → '+esc(fv(col,ch.dictVals[ix]))+'">'+ix+'</button>';
       }).join("");
       var nnPos=0;
-      var valChips=pg.vals.map(function(v){
-        if(v===null)return '<span class="chip null">null</span>';
+      var valChips=pg.vals.map(function(v,vi){
+        if(v===null){
+          var dl=pg.defLevels?pg.defLevels[vi]:0;
+          var nl=col.nullLabel?col.nullLabel(dl):"null";
+          return '<span class="chip null" title="def = '+dl+'">'+esc(nl)+'</span>';
+        }
         var i=nnPos++, ix=pg.idx[i];
         var cls="chip dval"+(pick&&pick.pos===i?" picked":(pick&&pick.code===ix?" same":""));
         return '<button type="button" class="'+cls+'" data-dpos="'+i+'" data-dcode="'+ix+'" title="Decoded from index '+ix+'">'+esc(fv(col,v))+'</button>';
@@ -1475,6 +1677,20 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
       }else{
         h+='<h4>Values: PLAIN</h4><p>'+(col.width?col.width+' bytes per value, written back to back ('+fmtB(pg.valBytes)+' total).':'Each string is a 4-byte length followed by its UTF-8 bytes ('+fmtB(pg.valBytes)+' total).')+'</p>'+chipsVals(col,pg.vals.filter(function(v){return v!==null;}));
       }
+    }
+    if(pg.repLevels){
+      var rowNo=pg.first-1, rowsTr="";
+      for(var ti=0;ti<pg.numValues&&ti<16;ti++){
+        var rp=pg.repLevels[ti], df=pg.defLevels[ti], vv=pg.vals[ti];
+        if(rp===0)rowNo++;
+        var mean=rp===0?"new row "+rowNo:(rp===1?"next outer item (row "+rowNo+")":"next inner item (row "+rowNo+")");
+        var vDisp=vv===null?(col.nullLabel?col.nullLabel(df):"null"):fv(col,vv,true);
+        rowsTr+='<tr><td>'+rowNo+'</td><td>'+rp+'</td><td>'+df+'</td><td>'+esc(vDisp)+'</td><td>'+mean+'</td></tr>';
+      }
+      if(pg.numValues>16)rowsTr+='<tr><td colspan="5" class="muted">… '+(pg.numValues-16)+' more entries in this page</td></tr>';
+      h+='<h4>Dremel trace: (rep, def, value) → nested rows</h4>'+
+        '<p>How a reader walks the flat stream to reconstruct nested lists without storing pointers:</p>'+
+        '<table class="mtable"><thead><tr><th>row</th><th>rep</th><th>def</th><th>value</th><th>meaning</th></tr></thead><tbody>'+rowsTr+'</tbody></table>';
     }
     h+=why("Pages keep each decode and decompression step small. A reader that only needs some rows can skip whole pages when a page index exists. The header records the page's size, so a reader can also jump over a page without decoding it. Definition levels are how Parquet stores nulls without wasting space in the values section. For nested data, repetition levels sit alongside them.");
     return h;
@@ -1508,10 +1724,10 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
   }
   function inspBloom(n){
     var ch=n.chunk, bf=n.bf, vals=ch.vals.slice().sort(function(a,b){return a-b;});
-    var pv=isFinite(bloomProbeVal)?bloomProbeVal:37;
+    var pv=isFinite(bloomProbeVal)?bloomProbeVal:27;
     var pr=probeBloom(bf,pv), present=ch.vals.indexOf(pv)>=0;
     var hitCount=pr.hits.filter(function(x){return x.set;}).length;
-    var sampleIn=vals[0], sampleOther=ch.vals.indexOf(37)<0?37:(vals[0]===1?48:1);
+    var sampleIn=vals[0], sampleOther=ch.vals.indexOf(27)<0?27:(vals[0]===1?32:1);
     var vCls, vMsg;
     if(!pr.maybe){
       var miss=pr.hits.filter(function(x){return !x.set;}).map(function(x){return "w"+x.w+"["+x.bit+"]";}).slice(0,3).join(", ");
@@ -1554,16 +1770,51 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
       '<div class="bf-meta"><span>block '+(pr.bi+1)+' of '+bf.nBlocks+' · '+bf.setBits+' / '+bf.totalBits+' bits set ('+fillPct+'%)</span><span><i class="sw"></i>0</span><span><i class="sw bf1"></i>1</span><span><i class="sw bfh"></i>probed: 1</span><span><i class="sw bfm"></i>probed: 0</span></div>'+
       '<h4>BloomFilterHeader</h4>'+
       thrift("BloomFilterHeader",{numBytes:n.bitset,algorithm:"BLOCK",hash:"XXHASH",compression:"UNCOMPRESSED"})+
-      why("Min/max statistics can't help with an equality lookup when values are scattered. If every row group spans IDs 1–48, all of them match. A bloom filter answers <em>\"definitely not here\"</em> for <code>WHERE order_id = 37</code>, so the reader skips row groups that min/max had to keep — trading a few dozen bytes (and a ~1% false-positive rate) to avoid reading whole row groups. It only pays off for high-cardinality columns filtered by equality.")+
-      '<p class="try">Try it: turn on <em>Sort rows by region</em>, then run the <code>order_id = 37</code> query with and without bloom filters.</p>';
+      why("Min/max statistics can't help with an equality lookup when values are scattered. If every row group spans IDs 1–32, all of them match. A bloom filter answers <em>\"definitely not here\"</em> for <code>WHERE order_id = 27</code>, so the reader skips row groups that min/max had to keep — trading a few dozen bytes (and a ~1% false-positive rate) to avoid reading whole row groups. It only pays off for high-cardinality columns filtered by equality.")+
+      '<p class="try">Try it: turn on <em>Sort rows by region</em>, then run the <code>order_id = 27</code> query with and without bloom filters.</p>';
   }
   function schemaElements(){
     var conv={DATE:"DATE",STRING:"UTF8"};
-    return [{name:'"spark_schema"',num_children:COLS.length}].concat(COLS.map(function(c){
+    var els=[{name:'"spark_schema"',num_children:F.tcols.length}];
+    BASE_COLS.forEach(function(c){
       var o={type:c.phys,repetition_type:c.rep.toUpperCase(),name:'"'+c.key+'"'};
       if(c.logical){o.converted_type=conv[c.logical];o.logicalType=c.logical+"Type {}";}
-      return o;
-    }));
+      els.push(o);
+    });
+    if(S.complex==="struct"){
+      els.push({repetition_type:"OPTIONAL",name:'"ship"',num_children:2});
+      els.push({type:"BYTE_ARRAY",repetition_type:"OPTIONAL",name:'"city"',converted_type:"UTF8",logicalType:"STRINGType {}"});
+      els.push({type:"INT32",repetition_type:"REQUIRED",name:'"tier"'});
+    }else if(S.complex==="array"){
+      els.push({repetition_type:"OPTIONAL",name:'"items"',num_children:1,converted_type:"LIST",logicalType:"LISTType {}"});
+      els.push({repetition_type:"REPEATED",name:'"list"',num_children:1});
+      els.push({repetition_type:"REQUIRED",name:'"element"',num_children:2});
+      els.push({type:"BYTE_ARRAY",repetition_type:"REQUIRED",name:'"sku"',converted_type:"UTF8",logicalType:"STRINGType {}"});
+      els.push({type:"INT32",repetition_type:"REQUIRED",name:'"qty"'});
+    }else if(S.complex==="map"){
+      els.push({repetition_type:"OPTIONAL",name:'"tags"',num_children:1,converted_type:"MAP",logicalType:"MAPType {}"});
+      els.push({repetition_type:"REPEATED",name:'"key_value"',num_children:2});
+      els.push({type:"BYTE_ARRAY",repetition_type:"REQUIRED",name:'"key"',converted_type:"UTF8",logicalType:"STRINGType {}"});
+      els.push({type:"BYTE_ARRAY",repetition_type:"OPTIONAL",name:'"value"',converted_type:"UTF8",logicalType:"STRINGType {}"});
+    }else if(S.complex==="nested"){
+      els.push({repetition_type:"OPTIONAL",name:'"user"',num_children:2});
+      els.push({type:"BYTE_ARRAY",repetition_type:"REQUIRED",name:'"name"',converted_type:"UTF8",logicalType:"STRINGType {}"});
+      els.push({repetition_type:"OPTIONAL",name:'"addr"',num_children:2});
+      els.push({type:"BYTE_ARRAY",repetition_type:"OPTIONAL",name:'"city"',converted_type:"UTF8",logicalType:"STRINGType {}"});
+      els.push({type:"INT32",repetition_type:"REQUIRED",name:'"zip"'});
+    }else if(S.complex==="variant"){
+      els.push({repetition_type:"OPTIONAL",name:'"data"',num_children:2,logicalType:"VARIANTType {}"});
+      els.push({type:"BYTE_ARRAY",repetition_type:"REQUIRED",name:'"metadata"'});
+      els.push({type:"BYTE_ARRAY",repetition_type:"REQUIRED",name:'"value"'});
+    }else if(S.complex==="variant_shred"){
+      els.push({repetition_type:"OPTIONAL",name:'"data"',num_children:3,logicalType:"VARIANTType {}"});
+      els.push({type:"BYTE_ARRAY",repetition_type:"REQUIRED",name:'"metadata"'});
+      els.push({type:"BYTE_ARRAY",repetition_type:"OPTIONAL",name:'"value"'});
+      els.push({repetition_type:"OPTIONAL",name:'"typed_value"',num_children:1});
+      els.push({repetition_type:"REQUIRED",name:'"channel"',num_children:1});
+      els.push({type:"BYTE_ARRAY",repetition_type:"OPTIONAL",name:'"typed_value"',converted_type:"UTF8",logicalType:"STRINGType {}"});
+    }
+    return els;
   }
   function inspFooter(n){
     var fp=F.footerParts;
@@ -1571,7 +1822,7 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
     var kvs=[{key:'"org.apache.spark.version"',value:'"'+SPARK_VERSION+'"'},{key:'"org.apache.spark.sql.parquet.row.metadata"',value:'"'+(F.sparkSchema.slice(0,38))+'…" ('+F.sparkSchema.length+' B)'}];
     return head("footer","Footer: FileMetaData",n)+
       '<p>The file\'s table of contents, serialized with Thrift\'s compact protocol. Every <code>RowGroup</code> and <code>ColumnChunk</code> metadata struct physically lives here — expand any row group below to inspect its <code>ColumnChunk</code> entries inline. Approximate breakdown: schema '+fmtB(fp.schema)+', row groups '+fmtB(fp.rowGroups)+', key/value metadata '+fmtB(fp.kv)+'.</p>'+
-      '<h4>FileMetaData</h4>'+thrift("FileMetaData",{version:S.v2?2:1,num_rows:N,schema:schemaElements(),row_groups:rgs,key_value_metadata:kvs,created_by:'"'+CREATED_BY+'"',column_orders:COLS.map(function(){return {TYPE_ORDER:"TypeDefinedOrder"};})})+
+      '<h4>FileMetaData</h4>'+thrift("FileMetaData",{version:S.v2?2:1,num_rows:N,schema:schemaElements(),row_groups:rgs,key_value_metadata:kvs,created_by:'"'+CREATED_BY+'"',column_orders:F.leaves.map(function(){return {TYPE_ORDER:"TypeDefinedOrder"};})})+
       why("Every read starts here. The reader seeks to the end, reads the 8-byte tail, reads this footer once, and then plans its I/O: which row groups to skip, which column chunks to fetch, and at which offsets. Queries like <code>COUNT(*)</code> can be answered from <code>num_rows</code> alone. Writing metadata last is what lets Parquet be written in one streaming pass. The cost is that a file with thousands of row groups and columns can have a multi-MB footer, which every reader has to parse.");
   }
   function inspFlen(n){
@@ -1627,6 +1878,7 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
       ["rg0-c2-dict","region dictionary page","<code>region</code> dictionary page"],
       ["rg0-c2-p0","region data page","<code>region</code> data page"],
       ["rg0-c3-p0","amount data page, with nulls","<code>amount</code> data page, with nulls"],
+      ["rg0-c4-p0",(F.leaves[4]?F.leaves[4].label:"nested")+" leaf page",F.leaves[4]?"<code>"+esc(F.leaves[4].label)+"</code> leaf page":"nested leaf page"],
       ["rg0-c2-ci","ColumnIndex for region","ColumnIndex for <code>region</code>"],
       ["rg0-c2-oi","OffsetIndex for region","OffsetIndex for <code>region</code>"],
       ["rg0-c0-bloom","Bloom filter for order_id","Bloom filter for <code>order_id</code>"],
@@ -1639,40 +1891,51 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
   /* ---------- Logical table ---------- */
   function cellsFor(n){
     if(!n)return null;
-    var c=null,lo=0,hi=-1;
+    var c=null,lf=null,lo=0,hi=-1;
     switch(n.type){
       case "rg":lo=n.first;hi=n.first+n.count-1;break;
-      case "chunk":lo=n.first;hi=n.first+n.count-1;c=n.ci;break;
-      case "dict":case "ci":case "oi":case "bloom":lo=n.chunk.first;hi=n.chunk.first+n.chunk.count-1;c=n.chunk.ci;break;
-      case "page":lo=n.first;hi=n.first+n.count-1;c=n.chunk.ci;break;
+      case "chunk":lo=n.first;hi=n.first+n.count-1;c=n.col.tableCol;lf=n.ci;break;
+      case "dict":case "ci":case "oi":case "bloom":lo=n.chunk.first;hi=n.chunk.first+n.chunk.count-1;c=n.chunk.col.tableCol;lf=n.chunk.ci;break;
+      case "page":lo=n.first;hi=n.first+n.count-1;c=n.chunk.col.tableCol;lf=n.chunk.ci;break;
       default:return null;
     }
-    return {lo:lo,hi:hi,col:c};
+    return {lo:lo,hi:hi,col:c,lf:lf};
   }
   function renderTable(){
     var sel=cellsFor(selected&&F.nodes[selected]);
-    var h='<table class="dtable"><thead><tr><th>row</th>'+COLS.map(function(c,ci){return '<th data-c="'+ci+'" title="Locate all rows of '+c.key+'">'+c.key+'<small>'+c.rep+' '+c.phys.toLowerCase()+(c.logical?' · '+c.logical:'')+'</small></th>';}).join("")+'</tr></thead><tbody>';
+    var activeWholeLf=range&&range.plan.wholeCols&&range.leafFilter&&!range.pickedKeys?range.leafFilter:null;
+    var h='<table class="dtable"><thead><tr><th>row</th>'+F.tcols.map(function(c,ci){
+      var sub=c.subHtml?c.subHtml(activeWholeLf):esc(c.sub);
+      return '<th data-c="'+ci+'" title="Locate all rows of '+c.key+'">'+c.key+'<small>'+sub+'</small></th>';
+    }).join("")+'</tr></thead><tbody>';
     F.rgs.forEach(function(rg){
-      h+='<tr class="rgsep"><th colspan="5">Row group '+rg.index+' · rows '+rg.first+'–'+(rg.first+rg.count-1)+'</th></tr>';
+      h+='<tr class="rgsep"><th colspan="'+(F.tcols.length+1)+'">Row group '+rg.index+' · rows '+rg.first+'–'+(rg.first+rg.count-1)+'</th></tr>';
       for(var r=rg.first;r<rg.first+rg.count;r++){
         var row=F.rows[r], pb=(r-rg.first)>0&&(r-rg.first)%S.pg===0;
         h+='<tr><td class="rn'+(pb?' pgb':'')+'" data-r="'+r+'" title="Locate all of row '+r+'">'+r+'</td>';
-        COLS.forEach(function(c,ci){
-          var hl=sel&&r>=sel.lo&&r<=sel.hi&&(sel.col===null||sel.col===ci);
-          var v=row[c.key];
-          h+='<td class="'+(hl?'hl ':'')+(v===null?'nul ':'')+(pb?'pgb':'')+'" data-r="'+r+'" data-c="'+ci+'">'+esc(fv(c,v))+'</td>';
+        F.tcols.forEach(function(c,ci){
+          var subHl=sel&&ci===4&&sel.lf!==null&&sel.lf>=4&&r>=sel.lo&&r<=sel.hi&&c.html&&!c.isNull(row);
+          var hl=!subHl&&sel&&r>=sel.lo&&r<=sel.hi&&(sel.col===null||sel.col===ci);
+          var body=c.html?c.html(row):esc(c.fmt(row));
+          h+='<td class="'+(hl?'hl ':'')+(c.isNull(row)?'nul ':'')+(pb?'pgb':'')+'" data-r="'+r+'" data-c="'+ci+'">'+body+'</td>';
         });
         h+='</tr>';
       }
     });
     el("tblbox").innerHTML=h+'</tbody></table>';
+    if(sel&&sel.lf!==null&&sel.lf>=4&&!range&&!queryTable){
+      Array.prototype.forEach.call(el("tblbox").querySelectorAll('td[data-c="4"] .sf'),function(sp){
+        var r=+sp.closest("td").getAttribute("data-r");
+        if(!sp.hasAttribute("data-sfgroup")&&r>=sel.lo&&r<=sel.hi&&sp.getAttribute("data-lf").split(",").indexOf(String(sel.lf))>=0)sp.classList.add("sf-hl");
+      });
+    }
     sizeTable();
     el("tblNote").textContent=range
       ?"Locating "+describeCells(range.plan)+"."
       :queryTable
       ?queryTable.label
       :sel
-      ?"Highlighted: rows "+sel.lo+"–"+sel.hi+(sel.col===null?", every column":", "+COLS[sel.col].key+" only")+" ("+(sel.hi-sel.lo+1)*(sel.col===null?COLS.length:1)+" cells)."
+      ?"Highlighted: rows "+sel.lo+"–"+sel.hi+(sel.col===null?", every column":", "+(sel.lf!==null&&sel.lf>=4?F.leaves[sel.lf].label:F.tcols[sel.col].key)+" only")+" ("+(sel.hi-sel.lo+1)*(sel.col===null?F.tcols.length:1)+" cells)."
       :"Nothing selected. Dashed lines mark page boundaries inside each row group.";
     if(!range&&!queryTable)scrollTableTo(sel);
     paintRange();
@@ -1714,7 +1977,7 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
   function rectCells(a,b){
     var out={}, allCols=a.c===null||b.c===null, allRows=a.r===null||b.r===null;
     var r0=allRows?0:Math.min(a.r,b.r), r1=allRows?N-1:Math.max(a.r,b.r);
-    var c0=allCols?0:Math.min(a.c,b.c), c1=allCols?COLS.length-1:Math.max(a.c,b.c);
+    var c0=allCols?0:Math.min(a.c,b.c), c1=allCols?F.tcols.length-1:Math.max(a.c,b.c);
     for(var r=r0;r<=r1;r++)for(var c=c0;c<=c1;c++)out[r+":"+c]=1;
     return out;
   }
@@ -1723,14 +1986,21 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
   /* Map picked cells to the physical pages that store them. Deliberately does NOT mark
      other row groups as "skipped" — Parquet cannot jump straight to arbitrary row positions
      without a filter that prunes other row groups via metadata. */
-  function planRange(cells){
-    var list=cellList(cells), marks={}, data=0, pages=0, dicts=0, shared=0, groups=[], scope={};
+  function parseLeafSet(lfStr){
+    if(!lfStr)return null;
+    var o={}; String(lfStr).split(",").forEach(function(x){if(x!=="")o[+x]=1;});
+    return Object.keys(o).length?o:null;
+  }
+  function planRange(cells,leafFilter,subLeaves){
+    var list=cellList(cells), marks={}, data=0, pages=0, dicts=0, shared=0, groups=[], scope={}, leafScope={};
     F.rgs.forEach(function(rg){
       var inRg=list.filter(function(x){return x.r>=rg.first&&x.r<rg.first+rg.count;});
       if(!inRg.length)return;
       var g={rg:rg,cols:[]};
-      rg.chunks.forEach(function(ch,ci){
-        var rows=inRg.filter(function(x){return x.c===ci;}).map(function(x){return x.r;});
+      rg.chunks.forEach(function(ch){
+        var tc=ch.col.tableCol;
+        if(tc===4&&leafFilter&&!leafFilter[ch.ci])return;
+        var rows=inRg.filter(function(x){return x.c===tc&&(!subLeaves||tc!==4||subLeaves[x.r+":"+ch.ci]);}).map(function(x){return x.r;});
         if(!rows.length)return;
         var hitPages=[], needDict=false;
         ch.pages.forEach(function(p){
@@ -1740,8 +2010,8 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
           }
         });
         hitPages.forEach(function(p){
-          marks[p.id]="read"; data+=p.size; pages++; shared+=p.count;
-          for(var r=p.first;r<p.first+p.count;r++)scope[r+":"+ci]=1;
+          marks[p.id]="read"; data+=p.size; pages++; shared+=p.numValues;
+          for(var r=p.first;r<p.first+p.count;r++){scope[r+":"+tc]=1;if(tc===4)leafScope[r+":"+ch.ci]=1;}
         });
         if(ch.dictPage&&needDict){marks[ch.dictPage.id]="read"; data+=ch.dictPage.size; dicts++;}
         g.cols.push({ch:ch,pages:hitPages,dict:needDict&&!!ch.dictPage});
@@ -1753,13 +2023,16 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
     var colArr=Object.keys(cols).map(Number).sort();
     var wholeCols=list.length===colArr.length*N;
     var single=list.length===1?list[0]:null;
+    var leafList=[];
+    if(leafFilter)Object.keys(leafFilter).map(Number).sort(function(a,b){return a-b;}).forEach(function(i){if(F.leaves[i])leafList.push(F.leaves[i]);});
     return {marks:marks,data:data,pages:pages,dicts:dicts,shared:shared,cells:list.length,
-      cols:colArr,rows:Object.keys(rowsSeen).length,wholeCols:wholeCols,single:single,groups:groups,scope:scope};
+      cols:colArr,leafFilter:leafFilter||null,leafList:leafList,rows:Object.keys(rowsSeen).length,wholeCols:wholeCols,single:single,groups:groups,scope:scope,leafScope:leafScope};
   }
   /* Evaluate what a real equality query (WHERE col = val, or IS NULL) would actually put in scope
      using footer stats, bloom filter, dictionary, and ColumnIndex. */
   function evalRealLookup(cell){
-    var col=COLS[cell.c], val=F.rows[cell.r][col.key];
+    if(cell.c>=BASE_COLS.length)return null;
+    var col=BASE_COLS[cell.c], val=F.rows[cell.r][col.key];
     var totalRgs=F.rgs.length, statSkip=0, bloomSkip=0, dictSkip=0, inScopeRgs=0, inScopePages=0, totalColPages=0;
     F.rgs.forEach(function(rg){
       var ch=rg.chunks[cell.c];
@@ -1788,13 +2061,36 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
     var box=el("tblbox");
     var cells=liveCells||(range&&range.cells)||(queryTable&&queryTable.matched);
     var scope=!liveCells&&(range?range.plan.scope:(queryTable&&queryTable.scope));
+    var lf=!liveCells&&(range?range.leafFilter:(queryTable&&queryTable.leafFilter));
     var active=!!(cells||scope);
     box.classList.toggle("ranging",active);
     Array.prototype.forEach.call(box.querySelectorAll("td.rq,td.scope"),function(x){x.classList.remove("rq","scope");});
+    Array.prototype.forEach.call(box.querySelectorAll(".sf.sf-rq,.sf.sf-scope"),function(x){x.classList.remove("sf-rq","sf-scope");});
     if(active)Array.prototype.forEach.call(box.querySelectorAll("td[data-c]"),function(td){
-      var k=td.getAttribute("data-r")+":"+td.getAttribute("data-c");
-      if(cells&&cells[k])td.classList.add("rq");
-      else if(scope&&scope[k])td.classList.add("scope");
+      var r=td.getAttribute("data-r"), c=+td.getAttribute("data-c"), k=r+":"+c;
+      var isRq=!!(cells&&cells[k]), isSc=!!(scope&&scope[k]);
+      if(c===4&&lf&&(isRq||isSc)&&td.querySelector(".sf")){
+        var subL=!liveCells&&range&&range.subLeaves;
+        var pks=!liveCells&&range&&range.pickedKeys;
+        var lsc=!liveCells&&range&&range.plan.leafScope;
+        Array.prototype.forEach.call(td.querySelectorAll(".sf"),function(sp){
+          var lfs=sp.getAttribute("data-lf").split(",");
+          var isGrp=sp.hasAttribute("data-sfgroup");
+          var inScope=lsc?(isGrp?lfs.every(function(x){return !!lsc[r+":"+x];}):lfs.some(function(x){return !!lsc[r+":"+x];}))
+                         :(isGrp?lfs.every(function(x){return !!lf[+x];}):lfs.some(function(x){return !!lf[+x];}));
+          if(!inScope)return;
+          var exact=false;
+          if(isRq){
+            if(pks&&sp.hasAttribute("data-sfk"))exact=!!pks[r+":"+sp.getAttribute("data-sfk")];
+            else if(subL)exact=isGrp?lfs.every(function(x){return !!subL[r+":"+x];}):lfs.some(function(x){return !!subL[r+":"+x];});
+            else exact=isGrp?lfs.every(function(x){return !!lf[+x];}):lfs.some(function(x){return !!lf[+x];});
+          }
+          sp.classList.add(exact?"sf-rq":"sf-scope");
+        });
+      }else{
+        if(isRq)td.classList.add("rq");
+        else if(isSc)td.classList.add("scope");
+      }
     });
     joinCells();
   }
@@ -1829,11 +2125,11 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
       }
     });
   }
-  function setCells(cells){
+  function setCells(cells,leafFilter,pickedKeys,subLeaves){
     if(!Object.keys(cells).length){clearRange();return;}
     queryTable=null;
     clearQuery(true);
-    range={cells:cells,plan:planRange(cells)};
+    range={cells:cells,leafFilter:leafFilter||null,pickedKeys:pickedKeys||null,subLeaves:subLeaves||null,plan:planRange(cells,leafFilter||null,subLeaves||null)};
     qState=range.plan.marks;
     renderMap(); renderStrip(); renderTable(); renderRangeCard();
     setTab("plan",false);
@@ -1847,7 +2143,11 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
     renderMap(); renderStrip(); placeBracket(); renderTable(); reportHeight();
   }
   function describeCells(pl){
-    return plural(pl.cells,"cell")+" across "+pl.cols.map(function(c){return COLS[c].key;}).join(", ")+" ("+plural(pl.rows,"row")+")";
+    var names=pl.cols.map(function(c){
+      if(c===4&&pl.leafList&&pl.leafList.length)return pl.leafList.map(function(l){return l.label;}).join(" + ");
+      return F.tcols[c].key;
+    });
+    return plural(pl.cells,"cell")+" across "+names.join(", ")+" ("+plural(pl.rows,"row")+")";
   }
   function showPlan(on){el("rangeCard").hidden=!on;el("rcEmpty").hidden=on;}
   function renderRangeCard(){
@@ -1862,18 +2162,36 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
       statTile("Values in those pages",String(pl.shared),amp>1?"":"ok",(Math.round(amp*10)/10)+"× — minimum decode unit");
     el("rcDesc").innerHTML="These are the physical pages that store your selection"
       +(pl.dicts?" (plus each chunk's dictionary page needed to decode them)":"")
-      +". Because a <strong>page</strong> is the smallest unit Parquet can decompress and decode, reading any value inside a page still decodes all "+S.pg+" values sharing it."
+      +". Because a <strong>page</strong> is the smallest unit Parquet can decompress and decode, reading any value inside a page still decodes every entry sharing that page ("+plural(pl.shared,"leaf entry")+" across "+plural(pl.pages,"page")+")."
       +' <span class="muted">'+MOD_LABEL+'-click to add or remove, Shift-click to extend.</span>';
     el("rcList").innerHTML=pl.groups.map(function(g){
       return '<li><strong>Row group '+g.rg.index+':</strong> '+g.cols.map(function(c){
-        return '<code>'+esc(c.ch.col.key)+'</code> '+(c.dict?'dict + ':'')+c.pages.map(function(p){return 'p'+p.index;}).join(", ");
+        return '<code>'+esc(c.ch.col.label)+'</code> '+(c.dict?'dict + ':'')+c.pages.map(function(p){return 'p'+p.index;}).join(", ");
       }).join(" · ")+'</li>';
     }).join("");
     var noteHtml="";
-    if(pl.wholeCols){
-      var skippedCols=COLS.length-pl.cols.length;
-      noteHtml='<p class="note"><strong>Where it lives = what gets read (projection pushdown):</strong> because you picked '+(pl.cols.length===1?'a whole column':'whole columns')+', a reader really can fetch just these column chunks using the footer\'s offsets'+(skippedCols?', skipping the other '+plural(skippedCols,'column')+' completely.':'.')+'</p>';
-    }else if(pl.single){
+    var onlyComplex=pl.cols.length===1&&pl.cols[0]===4&&S.complex!=="none";
+    var complexLeafTotal=F.leaves.filter(function(l){return l.tableCol===4;}).length;
+    var subPicked=pl.leafList&&pl.leafList.length&&pl.leafList.length<complexLeafTotal;
+    var complexExplain={
+      struct:'1 logical <code>ship</code> column splits into <strong>2 leaf column chunks</strong> (<code>ship.city</code> and <code>ship.tier</code>). Queries selecting only <code>ship.city</code> skip <code>ship.tier</code> completely (nested projection pushdown).',
+      array:'1 logical <code>items</code> column splits into <strong>2 repeated leaf chunks</strong> (<code>items[].sku</code> and <code>items[].qty</code>). Parquet has <em>no</em> array-index offset — <code>items[0]</code> and <code>items[1]</code> sit back to back separated only by Dremel repetition levels, so reading <code>items[0]</code> still decodes every element sharing that page.',
+      nested:'1 logical <code>user</code> nested struct (<code>struct&lt;name, addr: struct&lt;city, zip&gt;&gt;</code>) flattens into <strong>3 leaf column chunks</strong> (<code>user.name</code>, <code>user.addr.city</code> with <code>max_def = 3</code>, and <code>user.addr.zip</code> with <code>max_def = 2</code>). Reading <code>user.addr.city</code> skips both <code>user.name</code> and <code>user.addr.zip</code> completely.',
+      map:'1 logical <code>tags</code> map splits into <strong>2 repeated leaf chunks</strong> (<code>tags.key</code> and <code>tags.value</code>) — Parquet does <em>not</em> create a column per key. Looking up <code>tags[\'env\']</code> must read both chunks and scan every key-value pair.',
+      variant:'1 logical unshredded <code>data</code> Variant splits into <strong>2 binary chunks</strong> (<code>data.metadata</code> + opaque <code>data.value</code>). Every field sits inside the binary blob, so queries on <code>data.channel</code> must read both chunks and cannot prune row groups or pages.',
+      variant_shred:'1 logical shredded <code>data</code> Variant splits into <strong>3 chunks</strong> (<code>data.metadata</code>, residual <code>data.value</code>, and shredded <code>data.channel</code>). Queries filtering on <code>data.channel</code> read only the shredded column and skip <code>data.metadata</code> and <code>data.value</code> completely.'
+    };
+    if(subPicked){
+      var pickedNames=pl.leafList.map(function(l){return "<code>"+esc(l.label)+"</code>";}).join(" + ");
+      var skippedSibs=F.leaves.filter(function(l){return l.tableCol===4&&!pl.leafFilter[F.leaves.indexOf(l)];}).map(function(l){return "<code>"+esc(l.label)+"</code>";}).join(", ");
+      var skippedAll=F.leaves.length-pl.leafList.length;
+      noteHtml='<p class="note"><strong>Nested projection pushdown:</strong> selecting '+pickedNames+' touches only '+(pl.leafList.length===1?'that leaf chunk':'those leaf chunks')+' — skipping sibling '+(skippedSibs.indexOf(",")>=0?'fields ':'field ')+skippedSibs+(pl.wholeCols?' (and '+plural(skippedAll,'other leaf column')+' total across the file)':'')+'!'+(pl.wholeCols?' Because you picked every row of this leaf, footer offsets really do let a reader fetch just these chunks.':' Skipping other row groups still requires a selective <code>WHERE</code> filter.')+'</p>';
+    }else if(pl.wholeCols){
+      var skippedCols=F.tcols.length-pl.cols.length;
+      noteHtml='<p class="note"><strong>Where it lives = what gets read (projection pushdown):</strong> because you picked '+(pl.cols.length===1?'a whole column':'whole columns')+', a reader really can fetch just these column chunks using the footer\'s offsets'+(skippedCols?', skipping the other '+plural(skippedCols,'column')+' completely.':'.')+(onlyComplex?' '+complexExplain[S.complex]:'')+'</p>';
+    }else if(onlyComplex){
+      noteHtml='<p class="note"><strong>How this complex column is stored:</strong> '+complexExplain[S.complex]+' As with scalar columns, Parquet has no row-position index — skipping other row groups requires a selective <code>WHERE</code> filter.</p>';
+    }else if(pl.single&&pl.single.c<BASE_COLS.length){
       var ev=evalRealLookup(pl.single);
       var pred=ev.val===null?('<code>WHERE '+esc(ev.col.key)+' IS NULL</code>'):('<code>WHERE '+esc(ev.col.key)+' = '+esc(fv(ev.col,ev.val,true))+'</code>');
       var how=[];
@@ -1887,7 +2205,7 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
         :(ev.inScopeRgs>1&&ev.col.key==="order_id"&&!S.bloom?" Turn on the <em>Bloom filter on order_id</em> to skip the other row groups.":"");
       noteHtml='<p class="note"><strong>Storage location vs. what a query actually reads:</strong> this cell sits in 1 page, but Parquet cannot jump straight to row '+pl.single.r+'. '+scopeLine+hint+'</p>';
     }else{
-      var otherCols=COLS.length-pl.cols.length;
+      var otherCols=F.tcols.length-pl.cols.length;
       noteHtml='<p class="note"><strong>Storage location vs. what a query actually reads:</strong> these are the physical pages holding your rows'
         +(S.pageIndex?' (the minimum a reader would decode if a filter already isolated these row positions via the OffsetIndex)':' (and without an OffsetIndex, a reader cannot even jump directly to a later page inside a chunk)')
         +'. '+(otherCols?'Projection pushdown really skips the other '+plural(otherCols,'column')+', but ':'')+'Parquet has no row-position index — a real <code>WHERE</code> query puts every row group in scope unless footer min/max, dictionaries, or bloom filters can rule it out.</p>';
@@ -1906,7 +2224,7 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
       var rg=F.rgs[i];
       if(r<rg.first||r>=rg.first+rg.count)continue;
       if(c===null)return rg.id;
-      var ch=rg.chunks[c];
+      var ch=rg.chunks.filter(function(x){return x.col.tableCol===c;})[0];if(!ch)return null;
       for(var k=0;k<ch.pages.length;k++){var p=ch.pages[k];if(r>=p.first&&r<p.first+p.count)return p.id;}
     }
     return null;
@@ -1927,6 +2245,7 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
     lines.push('    .option("parquet.enable.dictionary", "'+(S.dict?"true":"false")+'")');
     if(S.dict&&S.dictCap!==CAP_OPTS[0])lines.push('    .option("parquet.dictionary.page.size", '+S.dictCap+')  # bytes; default 1 MB');
     if(S.bloom)lines.push('    .option("parquet.bloom.filter.enabled#order_id", "true")');
+    if(S.complex==="variant_shred")lines.push('    # Variant shredding (Spark 4 / Delta 4): shreds hot typed paths into typed_value');
     lines.push('    .parquet("Files/orders"))');
     lines.push(S.pageIndex?"# ColumnIndex / OffsetIndex are written by default (parquet-java 1.11+)":"# Page index off is modeled here; parquet-java 1.11+ writes it by default");
     var box=el("writerSnippet");
@@ -1936,24 +2255,61 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
   }
 
   /* ---------- Query simulation ---------- */
-  var QP={region:"West",dateOff:20,id:37};
+  var QP={region:"West",dateOff:12,id:27,channel:"web",env:"prod",sku:"A1"};
+  var SKU_CHOICES=["A1","B2","C3","D4","B9"];
+  var CHANNEL_CHOICES=["web","app","pos","kiosk"];
+  var ENV_CHOICES=["prod","stage","dev","qa"];
   var REGION_CHOICES=["East","North","South","West","Midwest"];
-  var ID_CHOICES=[1,19,37,99];
+  var ID_CHOICES=[1,14,27,99];
   var queryHasRun=false;
   function buildQueries(){
-    var dVal=BASE_DAY+QP.dateOff, dStr=isoDate(dVal), rVal=QP.region, idVal=QP.id;
-    return [
+    var dVal=BASE_DAY+QP.dateOff, dStr=isoDate(dVal), rVal=QP.region, idVal=QP.id, chVal=QP.channel, envVal=QP.env, skuVal=QP.sku;
+    var allLeafIdx=(F?F.leaves:BASE_COLS).map(function(_,i){return i;});
+    var qs=[
       {id:"count",label:"SELECT COUNT(*) FROM orders",sql:"SELECT COUNT(*)\nFROM orders",cols:[],filter:null},
-      {id:"region",label:"SELECT SUM(amount) FROM orders WHERE region = '"+rVal+"'",
+      {id:"region",agg:"sum",label:"SELECT SUM(amount) FROM orders WHERE region = '"+rVal+"'",
         sql:"SELECT SUM(amount)\nFROM orders\nWHERE region = '"+rVal+"'",cols:[2,3],
         filter:{ci:2,eq:rVal,desc:"region = '"+rVal+"'",test:function(v){return v===rVal;},range:function(mn,mx){return mn!==null&&mn<=rVal&&mx>=rVal;}}},
-      {id:"date",label:"SELECT * FROM orders WHERE order_date >= DATE '"+dStr+"'",
-        sql:"SELECT *\nFROM orders\nWHERE order_date >= DATE '"+dStr+"'",cols:[0,1,2,3],
+      {id:"date",agg:"rows",label:"SELECT * FROM orders WHERE order_date >= DATE '"+dStr+"'",
+        sql:"SELECT *\nFROM orders\nWHERE order_date >= DATE '"+dStr+"'",cols:allLeafIdx,
         filter:{ci:1,desc:"order_date ≥ "+dStr,test:function(v){return v>=dVal;},range:function(mn,mx){return mx!==null&&mx>=dVal;}}},
-      {id:"id",label:"SELECT amount FROM orders WHERE order_id = "+idVal,
+      {id:"id",agg:"one",label:"SELECT amount FROM orders WHERE order_id = "+idVal,
         sql:"SELECT amount\nFROM orders\nWHERE order_id = "+idVal,cols:[0,3],
         filter:{ci:0,eq:idVal,desc:"order_id = "+idVal,test:function(v){return v===idVal;},range:function(mn,mx){return mn!==null&&mn<=idVal&&mx>=idVal;}}}
     ];
+    if(S.complex==="struct"){
+      qs.push({id:"complex",agg:"rows",label:"SELECT ship.city FROM orders WHERE region = '"+rVal+"'",
+        sql:"SELECT ship.city\nFROM orders\nWHERE region = '"+rVal+"'",cols:[2,4],
+        filter:{ci:2,eq:rVal,desc:"region = '"+rVal+"'",test:function(v){return v===rVal;},range:function(mn,mx){return mn!==null&&mn<=rVal&&mx>=rVal;}}});
+    }else if(S.complex==="array"){
+      qs.push({id:"complex",agg:"rows",label:"SELECT items.sku FROM orders WHERE array_contains(items.sku, '"+skuVal+"')",
+        sql:"SELECT items.sku\nFROM orders\nWHERE array_contains(items.sku, '"+skuVal+"')",cols:[4],
+        filter:{ci:4,eq:skuVal,desc:"array_contains(items.sku, '"+skuVal+"')",test:function(v){return v===skuVal;},
+          rowTest:function(row){return !!(row.items&&row.items.some(function(it){return it.sku===skuVal;}));},
+          range:function(mn,mx){return mn!==null&&mn<=skuVal&&mx>=skuVal;}}});
+    }else if(S.complex==="map"){
+      qs.push({id:"complex",agg:"sum",label:"SELECT SUM(amount) FROM orders WHERE tags['env'] = '"+envVal+"'",
+        sql:"SELECT SUM(amount)\nFROM orders\nWHERE tags['env'] = '"+envVal+"'",cols:[3,4,5],
+        filter:{ci:5,eq:envVal,desc:"tags['env'] = '"+envVal+"' (via tags.value stats)",test:function(v){return v===envVal;},
+          rowTest:function(row){return !!(row.tags&&row.tags.env===envVal);},
+          range:function(mn,mx){return mn!==null&&mn<=envVal&&mx>=envVal;}}});
+    }else if(S.complex==="nested"){
+      qs.push({id:"complex",agg:"rows",label:"SELECT user.addr.city FROM orders WHERE region = '"+rVal+"'",
+        sql:"SELECT user.addr.city\nFROM orders\nWHERE region = '"+rVal+"'",cols:[2,5],
+        filter:{ci:2,eq:rVal,desc:"region = '"+rVal+"'",test:function(v){return v===rVal;},range:function(mn,mx){return mn!==null&&mn<=rVal&&mx>=rVal;}}});
+    }else if(S.complex==="variant"){
+      qs.push({id:"complex",agg:"sum",label:"SELECT SUM(amount) FROM orders WHERE data.channel = '"+chVal+"'",
+        sql:"SELECT SUM(amount)\nFROM orders\nWHERE data.channel = '"+chVal+"'",cols:[3,4,5],
+        filter:{ci:5,eq:chVal,noPrune:true,desc:"data.channel = '"+chVal+"' (unshredded binary blob)",
+          test:function(v){return v===chVal;},
+          rowTest:function(row){return !!(row.data&&row.data.channel===chVal);},
+          range:function(){return true;}}});
+    }else if(S.complex==="variant_shred"){
+      qs.push({id:"complex",agg:"sum",label:"SELECT SUM(amount) FROM orders WHERE data.channel = '"+chVal+"'",
+        sql:"SELECT SUM(amount)\nFROM orders\nWHERE data.channel = '"+chVal+"'",cols:[3,6],
+        filter:{ci:6,eq:chVal,desc:"data.channel = '"+chVal+"'",test:function(v){return v===chVal;},range:function(mn,mx){return mn!==null&&mn<=chVal&&mx>=chVal;}}});
+    }
+    return qs;
   }
   function qById(id){var list=buildQueries();for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i];return list[0];}
   function renderQueryPicker(){
@@ -1963,14 +2319,29 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
       return '<button type="button" data-q="'+q.id+'" aria-pressed="'+(q.id===activeQuery)+'">'+hi+'</button>';
     }).join("");
     var pred=el("qpred");
-    if(cur.id==="region"){
+    if(cur.id==="region"||(cur.id==="complex"&&(S.complex==="struct"||S.complex==="nested"))){
       pred.hidden=false;
       pred.innerHTML='<span class="plbl">Filter <code>region</code>:</span>'+REGION_CHOICES.map(function(r){
         return '<button type="button" data-qr="'+r+'" aria-pressed="'+(r===QP.region)+'"'+(r==="Midwest"?' title="Between East and West alphabetically — min/max cannot skip it, so dictionary filtering kicks in!"':'')+'>'+esc("'"+r+"'"+(r==="Midwest"?" (absent)":""))+'</button>';
       }).join("");
     }else if(cur.id==="date"){
       pred.hidden=false;
-      pred.innerHTML='<label class="plbl" for="qDateSlider">Filter <code>order_date</code> ≥</label><input type="range" id="qDateSlider" min="0" max="24" step="1" value="'+QP.dateOff+'"><span class="dcur">'+isoDate(BASE_DAY+QP.dateOff)+'</span>';
+      pred.innerHTML='<label class="plbl" for="qDateSlider">Filter <code>order_date</code> ≥</label><input type="range" id="qDateSlider" min="0" max="15" step="1" value="'+QP.dateOff+'"><span class="dcur">'+isoDate(BASE_DAY+QP.dateOff)+'</span>';
+    }else if(cur.id==="complex"&&S.complex==="array"){
+      pred.hidden=false;
+      pred.innerHTML='<span class="plbl">Filter <code>items.sku</code>:</span>'+SKU_CHOICES.map(function(v){
+        return '<button type="button" data-qsku="'+v+'" aria-pressed="'+(v===QP.sku)+'"'+(v==="B9"?' title="Between A1 and D4 alphabetically — min/max cannot skip it, so dictionary filtering kicks in!"':'')+'>'+esc("'"+v+"'"+(v==="B9"?" (absent)":""))+'</button>';
+      }).join("");
+    }else if(cur.id==="complex"&&S.complex==="map"){
+      pred.hidden=false;
+      pred.innerHTML='<span class="plbl">Filter <code>tags[\'env\']</code>:</span>'+ENV_CHOICES.map(function(v){
+        return '<button type="button" data-qenv="'+v+'" aria-pressed="'+(v===QP.env)+'">'+esc("'"+v+"'"+(v==="qa"?" (absent)":""))+'</button>';
+      }).join("");
+    }else if(cur.id==="complex"&&(S.complex==="variant"||S.complex==="variant_shred")){
+      pred.hidden=false;
+      pred.innerHTML='<span class="plbl">Filter <code>data.channel</code>:</span>'+CHANNEL_CHOICES.map(function(c){
+        return '<button type="button" data-qch="'+c+'" aria-pressed="'+(c===QP.channel)+'">'+esc("'"+c+"'"+(c==="kiosk"?" (absent)":""))+'</button>';
+      }).join("");
     }else if(cur.id==="id"){
       pred.hidden=false;
       pred.innerHTML='<span class="plbl">Filter <code>order_id</code> =</span>'+ID_CHOICES.map(function(v){
@@ -1986,7 +2357,7 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
     meta+=8; mark("flen","meta"); mark("magic-tail","meta");
     steps.push({t:"Read the 8-byte tail",d:"Footer length = "+num(F.nodes.footer.size)+" B, followed by <code>PAR1</code>. Now the reader knows where the footer starts.",io:"+8 B metadata",m:{flen:"meta","magic-tail":"meta"}});
     meta+=F.nodes.footer.size; mark("footer","meta");
-    steps.push({t:"Read and parse the footer",d:"Schema, "+plural(F.rgs.length,"row group")+", and the offsets, encodings, and min/max of all "+(F.rgs.length*COLS.length)+" column chunks.",io:"+"+fmtB(F.nodes.footer.size)+" metadata",m:{footer:"meta"}});
+    steps.push({t:"Read and parse the footer",d:"Schema, "+plural(F.rgs.length,"row group")+", and the offsets, encodings, and min/max of all "+(F.rgs.length*F.leaves.length)+" column chunks.",io:"+"+fmtB(F.nodes.footer.size)+" metadata",m:{footer:"meta"}});
     var result;
     if(!q.filter){
       var m0={};
@@ -2002,8 +2373,8 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
     F.rgs.forEach(function(rg){rg.chunks.forEach(function(ch){
       if(!proj[ch.ci]){mp[ch.id]="skip";mark(ch.id,"skip");(ch.dictPage?[ch.dictPage]:[]).concat(ch.pages).forEach(function(p){mp[p.id]="skip";mark(p.id,"skip");});}
     });});
-    var skippedCols=COLS.filter(function(c,i){return !proj[i];}).map(function(c){return c.key;});
-    steps.push({t:"Projection: pick column chunks",d:"Needs "+q.cols.map(function(c){return "<code>"+COLS[c].key+"</code>";}).join(", ")+". "+(skippedCols.length?"Chunks for "+skippedCols.map(function(k){return "<code>"+k+"</code>";}).join(", ")+" are never read.":"Every column is needed, so projection can't skip anything."),io:skippedCols.length?"skipped "+skippedCols.length+" of 4 columns":"no columns skipped",skip:skippedCols.length>0,m:mp});
+    var skippedCols=F.leaves.filter(function(c,i){return !proj[i];}).map(function(c){return c.label;});
+    steps.push({t:"Projection: pick column chunks",d:"Needs "+q.cols.map(function(c){return "<code>"+F.leaves[c].label+"</code>";}).join(", ")+". "+(skippedCols.length?"Chunks for "+skippedCols.map(function(k){return "<code>"+k+"</code>";}).join(", ")+" are never read.":"Every leaf column is needed, so projection can't skip anything."),io:skippedCols.length?"skipped "+skippedCols.length+" of "+F.leaves.length+" leaf columns":"no columns skipped",skip:skippedCols.length>0,m:mp});
     var fc=q.filter.ci, survivors=[], statSkip=[], bloomSkip=[], dictSkip=[], mStat={}, mBloom={}, mDict={}, bloomMeta=0, dictProbe=0;
     function skipRgMarks(list,bucket){
       list.forEach(function(rg){
@@ -2016,6 +2387,7 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
     }
     F.rgs.forEach(function(rg){
       var ch=rg.chunks[fc];
+      if(q.filter.noPrune){survivors.push(rg);return;}
       if(!q.filter.range(ch.stats.min,ch.stats.max)){statSkip.push(rg);return;}
       if(q.filter.eq!==undefined&&ch.bloom){
         bloomMeta+=ch.bloom.size; mBloom[ch.bloom.id]="meta"; mark(ch.bloom.id,"meta");
@@ -2033,12 +2405,16 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
     skipRgMarks(dictSkip,mDict);
     rgSkipped=statSkip.length+bloomSkip.length+dictSkip.length;
     meta+=bloomMeta; data+=dictProbe;
-    var col=COLS[fc];
+    var col=F.leaves[fc];
     var statText=F.rgs.map(function(rg){
       var st=rg.chunks[fc].stats, out=statSkip.indexOf(rg)>=0;
       return "RG"+rg.index+" ["+fv(col,st.min)+" … "+fv(col,st.max)+"] "+(out?"→ skip":"→ maybe");
     }).join("; ");
-    steps.push({t:"Row-group pruning with footer statistics",d:"Checks <code>"+esc(q.filter.desc)+"</code> against each row group's min/max: "+esc(statText)+".",io:statSkip.length?"skipped "+plural(statSkip.length,"row group")+" for free":"min/max ranges overlap, so nothing is skipped",skip:statSkip.length>0,m:mStat});
+    if(q.filter.noPrune){
+      steps.push({t:"No pruning on unshredded Variant",d:"<code>data.channel</code> lives inside the opaque binary <code>data.value</code> blob — footer min/max, dictionaries, and <code>ColumnIndex</code> cannot inspect fields inside it. Check <strong>Shredded</strong> above the table to see pruning kick in!",io:"0 row groups skipped (all 3 in scope)",m:{}});
+    }else{
+      steps.push({t:"Row-group pruning with footer statistics",d:"Checks <code>"+esc(q.filter.desc)+"</code> against each row group's min/max: "+esc(statText)+".",io:statSkip.length?"skipped "+plural(statSkip.length,"row group")+" for free":"min/max ranges overlap, so nothing is skipped",skip:statSkip.length>0,m:mStat});
+    }
     if(q.filter.eq!==undefined&&S.bloom&&fc===0&&F.rgs.length>statSkip.length){
       steps.push({t:"Bloom filter probe",d:"Hashes <code>"+q.filter.eq+"</code> against the bloom filter of each remaining row group. "+(bloomSkip.length?"RG"+bloomSkip.map(function(r){return r.index;}).join(", RG")+" definitely lack it.":"Each remaining row group might contain it."),io:"+"+fmtB(bloomMeta)+" metadata"+(bloomSkip.length?" · skipped "+plural(bloomSkip.length,"row group"):""),skip:bloomSkip.length>0,m:mBloom});
     }
@@ -2048,7 +2424,7 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
     var mpg={}, idxMeta=0, readPages={};
     survivors.forEach(function(rg){
       var fch=rg.chunks[fc], keep={};
-      if(S.pageIndex){
+      if(S.pageIndex&&!q.filter.noPrune){
         idxMeta+=fch.colIndex.size; mpg[fch.colIndex.id]="meta"; mark(fch.colIndex.id,"meta");
         fch.pages.forEach(function(p,k){if(q.filter.range(p.stats.min,p.stats.max))keep[k]=true;});
         q.cols.forEach(function(c){var o=rg.chunks[c].oi;idxMeta+=o.size;mpg[o.id]="meta";mark(o.id,"meta");});
@@ -2069,7 +2445,9 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
     });
     meta+=idxMeta;
     if(survivors.length){
-      if(S.pageIndex){
+      if(q.filter.noPrune){
+        steps.push({t:"No page pruning (opaque binary)",d:"Must decode every page of <code>data.metadata</code> and <code>data.value</code> to extract <code>channel</code> row by row.",io:"no page-level skipping",m:mpg});
+      }else if(S.pageIndex){
         var skippedHere=Object.keys(mpg).filter(function(k){return mpg[k]==="skip"&&F.nodes[k].type==="page";}).length;
         steps.push({t:"Page pruning with the page index",d:"Reads the ColumnIndex of <code>"+col.key+"</code> to find matching pages, then the OffsetIndex of each projected column to map those rows to byte ranges.",io:"+"+fmtB(idxMeta)+" metadata"+(skippedHere?" · skipped "+plural(skippedHere,"page"):" · no pages excluded"),skip:skippedHere>0,m:mpg});
       }else{
@@ -2082,7 +2460,7 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
       if(p.type==="page"){
         pagesRead++;
         for(var r=p.first;r<p.first+p.count;r++){
-          tblScope[r+":"+p.chunk.ci]=1; decodedCells++;
+          tblScope[r+":"+p.chunk.col.tableCol]=1; decodedCells++;
           if(firstRow===null||r<firstRow)firstRow=r;
         }
       }
@@ -2090,22 +2468,24 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
     var matched=[];
     survivors.forEach(function(rg){
       for(var r=rg.first;r<rg.first+rg.count;r++){
-        if(q.filter.test(F.rows[r][COLS[fc].key])){
+        var fcol=F.leaves[fc], rv=fcol.rowVal?fcol.rowVal(F.rows[r]):F.rows[r][fcol.key];
+        var ok=q.filter.rowTest?q.filter.rowTest(F.rows[r]):q.filter.test(rv);
+        if(ok){
           matched.push(F.rows[r]);
-          q.cols.forEach(function(c){tblMatched[r+":"+c]=1;});
+          q.cols.forEach(function(c){tblMatched[r+":"+F.leaves[c].tableCol]=1;});
           if(firstRow===null||r<firstRow)firstRow=r;
         }
       }
     });
-    if(q.id==="region"){var sum=0;matched.forEach(function(r){if(r.amount!==null)sum+=r.amount;});result=matched.length?sum.toFixed(2):"null (0 rows)";}
-    else if(q.id==="date")result=plural(matched.length,"row");
-    else result=matched.length?fv(COLS[3],matched[0].amount):"no rows";
+    if(q.agg==="sum"){var sum=0;matched.forEach(function(r){if(r.amount!==null)sum+=r.amount;});result=matched.length?sum.toFixed(2):"null (0 rows)";}
+    else if(q.agg==="rows")result=plural(matched.length,"row");
+    else result=matched.length?fv(BASE_COLS[3],matched[0].amount):"no rows";
     var dicts=Object.keys(readPages).filter(function(k){return readPages[k].type==="dict";}).length;
     var tblLabel=decodedCells
       ?("Query decoded "+plural(decodedCells,"cell")+" across "+plural(pagesRead,"data page")+"; "+plural(matched.length,"row")+" matched WHERE "+q.filter.desc+".")
       :("Query eliminated every data page from metadata (0 data cells decoded; "+plural(matched.length,"row")+" matched).");
     steps.push({t:"Read, decompress, decode",d:survivors.length?("Fetches "+plural(pagesRead,"data page")+(dicts?" and "+plural(dicts,"dictionary page"):"")+", decodes them, and applies the filter row by row. Result: <strong>"+esc(result)+"</strong>."):("Every row group was eliminated from metadata, so the result <strong>"+esc(result)+"</strong> comes without reading any data page."),io:"+"+fmtB(data-dictProbe)+" data",m:mread,
-      tbl:{scope:tblScope,matched:tblMatched,firstRow:firstRow,label:tblLabel}});
+      tbl:{scope:tblScope,matched:tblMatched,leafFilter:(function(){var c4=q.cols.filter(function(c){return F.leaves[c].tableCol===4;}),all=F.leaves.filter(function(l){return l.tableCol===4;}).length;if(!c4.length||c4.length>=all)return null;var o={};c4.forEach(function(c){o[c]=1;});return o;})(),firstRow:firstRow,label:tblLabel}});
     return {steps:steps,meta:meta,data:data,rgSkipped:rgSkipped,pagesRead:pagesRead,pagesSkipped:pagesSkipped,result:result,marks:marks};
   }
   function renderQueryStats(plan){
@@ -2201,6 +2581,7 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
       if(!F.nodes[selected])selected="footer";
     }
     clearQuery();
+    renderQueryPicker();
     renderAll();
     renderSnippet();
   }
@@ -2241,9 +2622,10 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
   /* Mouse/pen: drag selects a rectangle; Shift-click extends from the last cell; Cmd/Ctrl-click
      toggles one cell (or a whole row from its row number); Cmd/Ctrl-drag adds a rectangle.
      Touch keeps native scrolling and uses taps. */
-  function isAdd(e){return e.metaKey||e.ctrlKey;}
+  function isAdd(e){return e.metaKey||e.ctrlKey||e.altKey;}
   el("tblbox").addEventListener("pointerdown",function(e){
     if(e.pointerType==="touch"||e.button!==0)return;
+    if(e.target.closest&&e.target.closest(".subcol"))return;
     var c=cellAt(e.target);if(!c)return;
     e.preventDefault();
     /* Shift extends the rectangle that started at the anchor, keeping whatever was added before it. */
@@ -2271,7 +2653,70 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
   });
   el("tblbox").addEventListener("click",function(e){
     if(suppressClick){suppressClick=false;return;}
+    var subBtn=e.target.closest&&e.target.closest(".subcol[data-subcol]");
+    if(subBtn){
+      var lfStr=subBtn.getAttribute("data-subcol"), lfKeys=lfStr.split(",").map(Number);
+      var colCells=rectCells({r:null,c:4},{r:null,c:4});
+      if(isAdd(e)&&range){
+        var nextLf=merge(range.leafFilter,{}), allIn=lfKeys.every(function(k){return !!nextLf[k];});
+        lfKeys.forEach(function(k){if(allIn)delete nextLf[k];else nextLf[k]=1;});
+        var nextCells=merge(range.cells,{});
+        if(Object.keys(nextLf).length){Object.keys(colCells).forEach(function(k){nextCells[k]=1;});}
+        else{Object.keys(colCells).forEach(function(k){delete nextCells[k];}); nextLf=null;}
+        anchorCell={r:null,c:4}; reqBase=merge(nextCells,{});
+        setCells(nextCells,nextLf);
+        return;
+      }
+      var curKey=range&&range.plan.wholeCols&&range.leafFilter?Object.keys(range.leafFilter).sort().join(","):"";
+      if(curKey===lfStr){clearRange();return;}
+      anchorCell={r:null,c:4}; reqBase={};
+      setCells(colCells,parseLeafSet(lfStr));
+      return;
+    }
     var c=cellAt(e.target);if(!c)return;
+    var sfEl=c.r!==null&&c.c===4&&e.target.closest&&(e.target.closest(".sf[data-lf]")||e.target.closest(".sf-el[data-sfel]"));
+    if(sfEl){
+      var isArrEl=sfEl.hasAttribute("data-sfel");
+      var slfStr=sfEl.getAttribute("data-lf"), slfNums=slfStr.split(",").map(Number);
+      var spks=isArrEl?[sfEl.getAttribute("data-sfel")+":sku",sfEl.getAttribute("data-sfel")+":qty"]:(sfEl.getAttribute("data-sfk")?[sfEl.getAttribute("data-sfk")]:[]);
+      var firstLeaf=slfNums[0], leafPage=null;
+      F.rgs.forEach(function(rg){if(c.r>=rg.first&&c.r<rg.first+rg.count&&rg.chunks[firstLeaf]){rg.chunks[firstLeaf].pages.forEach(function(p){if(c.r>=p.first&&c.r<p.first+p.count)leafPage=p.id;});}});
+      if(isAdd(e)&&range){
+        var nextSub=merge(range.subLeaves,{}), nextPks=merge(range.pickedKeys,{});
+        if(!range.subLeaves&&range.cells){
+          Object.keys(range.cells).forEach(function(k){
+            var ps=k.split(":");if(+ps[1]===4){(range.leafFilter?Object.keys(range.leafFilter):F.leaves.filter(function(l){return l.tableCol===4;}).map(function(l){return F.leaves.indexOf(l);})).forEach(function(li){nextSub[ps[0]+":"+li]=1;});}
+          });
+        }
+        var already=spks.length?spks.every(function(k){return !!nextPks[c.r+":"+k];}):slfNums.every(function(li){return !!nextSub[c.r+":"+li];});
+        if(spks.length){
+          spks.forEach(function(k){if(already)delete nextPks[c.r+":"+k];else nextPks[c.r+":"+k]=1;});
+          /* Recompute which leaves remain active for this row */
+          slfNums.forEach(function(li){
+            var suffix=li===4?":sku":(li===5?":qty":null);
+            var still=Object.keys(nextPks).some(function(k){return k.indexOf(c.r+":")===0&&(!suffix||S.complex!=="array"||k.slice(-suffix.length)===suffix);});
+            if(still)nextSub[c.r+":"+li]=1; else delete nextSub[c.r+":"+li];
+          });
+        }else{
+          slfNums.forEach(function(li){if(already)delete nextSub[c.r+":"+li];else nextSub[c.r+":"+li]=1;});
+        }
+        var nextC=merge(range.cells,{}), rowHasSub=Object.keys(nextSub).some(function(k){return k.indexOf(c.r+":")===0;});
+        if(rowHasSub)nextC[c.r+":4"]=1; else delete nextC[c.r+":4"];
+        var lfUnion={}; Object.keys(nextSub).forEach(function(k){lfUnion[+k.split(":")[1]]=1;});
+        anchorCell=c;
+        setCells(nextC,Object.keys(lfUnion).length?lfUnion:null,Object.keys(nextPks).length?nextPks:null,Object.keys(nextSub).length?nextSub:null);
+        return;
+      }
+      var sameSub=range&&Object.keys(range.cells).length===1&&range.cells[c.r+":4"]&&range.leafFilter&&Object.keys(range.leafFilter).sort().join(",")===slfStr&&(!spks.length||(range.pickedKeys&&Object.keys(range.pickedKeys).length===spks.length&&spks.every(function(k){return !!range.pickedKeys[c.r+":"+k];})));
+      if(sameSub){clearRange();return;}
+      anchorCell=c; reqBase={};
+      if(leafPage&&selected!==leafPage){select(leafPage);selectedFromTable=true;}
+      var initSub={}, initPks=spks.length?{}:null;
+      slfNums.forEach(function(li){initSub[c.r+":"+li]=1;});
+      spks.forEach(function(k){initPks[c.r+":"+k]=1;});
+      setCells(rectCells(c,c),parseLeafSet(slfStr),initPks,initSub);
+      return;
+    }
     var id=c.r===null?null:pageForCell(c.r,c.c);
     if(isAdd(e)){
       /* Toggle one cell, or a whole row from its row number. */
@@ -2409,6 +2854,24 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
     Array.prototype.forEach.call(this.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b);});
     el("codecOut").textContent=S.codec;rebuild();
   });
+  function syncComplexUi(){
+    var isVar=S.complex==="variant"||S.complex==="variant_shred";
+    el("shredWrap").hidden=!isVar;
+    el("optShred").checked=S.complex==="variant_shred";
+  }
+  el("complexBtns").addEventListener("click",function(e){
+    var b=e.target.closest("[data-complex]");if(!b)return;
+    var val=b.getAttribute("data-complex");
+    S.complex=val==="variant"?(el("optShred").checked?"variant_shred":"variant"):val;
+    Array.prototype.forEach.call(this.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b);});
+    if(S.complex==="none"&&activeQuery==="complex")activeQuery="region";
+    syncComplexUi(); rebuild();
+  });
+  el("optShred").addEventListener("change",function(){
+    if(S.complex!=="variant"&&S.complex!=="variant_shred")return;
+    S.complex=this.checked?"variant_shred":"variant";
+    rebuild();
+  });
   el("optDict").addEventListener("change",function(){S.dict=this.checked;syncSettingControls();rebuild();});
   el("optSort").addEventListener("change",function(){S.sort=this.checked;rebuild();});
   el("optIndex").addEventListener("change",function(){S.pageIndex=this.checked;rebuild();});
@@ -2431,6 +2894,12 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
     if(busy)return;
     var rb=e.target.closest("[data-qr]");
     if(rb){QP.region=rb.getAttribute("data-qr");renderQueryPicker();if(queryHasRun)runQuery(true);return;}
+    var sb=e.target.closest("[data-qsku]");
+    if(sb){QP.sku=sb.getAttribute("data-qsku");renderQueryPicker();if(queryHasRun)runQuery(true);return;}
+    var eb=e.target.closest("[data-qenv]");
+    if(eb){QP.env=eb.getAttribute("data-qenv");renderQueryPicker();if(queryHasRun)runQuery(true);return;}
+    var cb=e.target.closest("[data-qch]");
+    if(cb){QP.channel=cb.getAttribute("data-qch");renderQueryPicker();if(queryHasRun)runQuery(true);return;}
     var ib=e.target.closest("[data-qid]");
     if(ib){QP.id=+ib.getAttribute("data-qid");renderQueryPicker();if(queryHasRun)runQuery(true);return;}
   });
@@ -2440,7 +2909,7 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
       QP.dateOff=+e.target.value;
       el("qpred").querySelector(".dcur").textContent=isoDate(BASE_DAY+QP.dateOff);
       var cur=qById(activeQuery);
-      el("qpick").querySelector('[data-q="date"]').innerHTML=window.cfgHighlight?window.cfgHighlight(cur.sql,"sql"):esc(cur.sql);
+      el("qpick").querySelector('[data-q="'+cur.id+'"]').innerHTML=window.cfgHighlight?window.cfgHighlight(cur.sql,"sql"):esc(cur.sql);
       if(queryHasRun)runQuery(true);
     }else if(e.target.id==="qIdInput"){
       var v=parseInt(e.target.value,10);
