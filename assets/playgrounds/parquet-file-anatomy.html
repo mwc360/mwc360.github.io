@@ -338,8 +338,16 @@ input[type=range]{width:100%;accent-color:var(--cp-link);cursor:pointer}
 
 /* Query panel */
 .qpick{display:flex;flex-direction:column;gap:6px;margin:0 0 10px}
-.qpick button{text-align:left;font-family:var(--cp-mono);font-size:12.5px;font-weight:600;padding:8px 10px}
-.qsql{--base00:#0d1117;--base01:#161b22;--base03:#8b949e;--base05:#c9d1d9;--base07:#c9d1d9;--base08:#ff7b72;--base0a:#a5d6ff;--base0b:#d2a8ff;--base0c:#7ee787;--base0d:#ff7b72;--base0e:#79c0ff;margin:0 0 8px;padding:9px 12px;border:1px solid var(--cp-border-strong);border-radius:8px;background:var(--base00);color:var(--base07);font:12.5px/1.55 var(--cp-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.qpick button{text-align:left;padding:8px 11px;border:1px solid var(--cp-border);border-radius:10px;background:var(--cp-surface-soft);color:var(--cp-text);font:400 12.5px/1.5 var(--cp-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.qpick button:hover{background:var(--cp-surface-soft);border-color:var(--cp-link);color:var(--cp-text)}
+.qpick button[aria-pressed="true"]{background:var(--cp-accent-soft);border-color:var(--cp-link);color:var(--cp-text);box-shadow:inset 3px 0 0 var(--cp-link)}
+/* Theme-aware SQL token colors built strictly from mandatory --cp-* tokens. */
+.qpick .cfg-tok-k{color:var(--cp-danger);font-weight:600}
+.qpick .cfg-tok-f{color:var(--cp-warning);font-weight:600}
+.qpick .cfg-tok-s{color:var(--cp-link);font-weight:600}
+.qpick .cfg-tok-m{color:var(--cp-success);font-weight:600}
+.qpick .cfg-tok-n{color:var(--cp-text)}
+.qpick .cfg-tok-o,.qpick .cfg-tok-p{color:var(--cp-text-muted)}
 .qpred{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;padding:8px 10px;border:1px solid var(--cp-border);border-radius:8px;background:var(--cp-surface-soft);font-size:12.5px;color:var(--cp-text-muted)}
 .qpred .plbl{font-weight:600;color:var(--cp-text)}
 .qpred button{padding:4px 9px;font:600 12px/1.2 var(--cp-mono)}
@@ -565,7 +573,6 @@ footer a{color:var(--cp-link)}
       <div id="paneQuery" role="tabpanel" aria-labelledby="tabQuery" hidden>
         <p class="panel-lead">A reader never scans a Parquet file front to back. Pick a query and watch which bytes it actually touches.</p>
         <div class="qpick" role="group" aria-label="Choose a query" id="qpick"></div>
-        <div class="qsql" id="qsql"></div>
         <div class="qpred" id="qpred" hidden></div>
         <div class="toolbar">
           <button type="button" class="primary" id="runBtn">Run query</button>
@@ -656,7 +663,7 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
     sql:[
       ['c',/^--[^\n]*/],
       ['s',/^(?:'(?:''|[^'])*'|"(?:""|[^"])*")/],
-      ['k',/^(?:SELECT|FROM|WHERE|AND|OR|NOT|IS|NULL|DATE|AS|IN|BETWEEN|GROUP|BY|ORDER|LIMIT|COUNT|SUM|MIN|MAX|AVG)\b/i],
+      ['k',/^(?:SELECT|FROM|WHERE|AND|OR|NOT|IS|NULL|DATE|AS|IN|BETWEEN|GROUP|BY|ORDER|LIMIT)\b/i],
       ['m',/^\d+(?:\.\d+)?\b/],
       ['f',/^[A-Za-z_]\w*(?=\()/],
       ['n',/^[A-Za-z_][\w$]*/],
@@ -1951,8 +1958,10 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
   function qById(id){var list=buildQueries();for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i];return list[0];}
   function renderQueryPicker(){
     var list=buildQueries(), cur=qById(activeQuery);
-    el("qpick").innerHTML=list.map(function(q){return '<button type="button" data-q="'+q.id+'" aria-pressed="'+(q.id===activeQuery)+'">'+esc(q.label)+'</button>';}).join("");
-    el("qsql").innerHTML=window.cfgHighlight?window.cfgHighlight(cur.sql,"sql"):esc(cur.sql);
+    el("qpick").innerHTML=list.map(function(q){
+      var hi=window.cfgHighlight?window.cfgHighlight(q.sql,"sql"):esc(q.sql);
+      return '<button type="button" data-q="'+q.id+'" aria-pressed="'+(q.id===activeQuery)+'">'+hi+'</button>';
+    }).join("");
     var pred=el("qpred");
     if(cur.id==="region"){
       pred.hidden=false;
@@ -2431,16 +2440,14 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
       QP.dateOff=+e.target.value;
       el("qpred").querySelector(".dcur").textContent=isoDate(BASE_DAY+QP.dateOff);
       var cur=qById(activeQuery);
-      el("qsql").innerHTML=window.cfgHighlight?window.cfgHighlight(cur.sql,"sql"):esc(cur.sql);
-      el("qpick").querySelector('[data-q="date"]').textContent=cur.label;
+      el("qpick").querySelector('[data-q="date"]').innerHTML=window.cfgHighlight?window.cfgHighlight(cur.sql,"sql"):esc(cur.sql);
       if(queryHasRun)runQuery(true);
     }else if(e.target.id==="qIdInput"){
       var v=parseInt(e.target.value,10);
       if(!isNaN(v)){
         QP.id=v;
         var cur2=qById(activeQuery);
-        el("qsql").innerHTML=window.cfgHighlight?window.cfgHighlight(cur2.sql,"sql"):esc(cur2.sql);
-        el("qpick").querySelector('[data-q="id"]').textContent=cur2.label;
+        el("qpick").querySelector('[data-q="id"]').innerHTML=window.cfgHighlight?window.cfgHighlight(cur2.sql,"sql"):esc(cur2.sql);
         Array.prototype.forEach.call(el("qpred").querySelectorAll("[data-qid]"),function(b){b.setAttribute("aria-pressed",+b.getAttribute("data-qid")===v);});
         if(queryHasRun)runQuery(true);
       }
