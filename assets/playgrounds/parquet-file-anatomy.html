@@ -498,7 +498,7 @@ footer a{color:var(--cp-link)}
   <p class="sub">Write a 32-row <code>orders</code> table to Parquet, then click any part of the file &mdash; magic bytes, row groups, column chunks, dictionary and data pages, indexes, and the footer &mdash; to see exactly what it stores and why it exists. Then run a query to watch a reader use that metadata to skip bytes.</p>
 
   <h2>The file, byte by byte</h2>
-  <p class="sub">Change a setting to rewrite the file, pick cells in the table to see <strong>Where it lives</strong>, click any block to <strong>Inspect</strong> it, or switch to <strong>Query</strong> to watch a reader skip bytes.</p>
+  <p class="sub">Change a setting to rewrite the file, pick cells in the table to see <strong>Where it lives</strong>, click any block (or focus the byte bar or file map and use the arrow keys) to <strong>Inspect</strong> it, or switch to <strong>Query</strong> to watch a reader skip bytes.</p>
   <h3 class="subhead" id="settingsTitle">Writer settings</h3>
   <section class="card settings collapsed" id="settingsCard" aria-labelledby="settingsTitle">
     <div class="sethead">
@@ -548,7 +548,7 @@ footer a{color:var(--cp-link)}
   </section>
 
   <h3 class="subhead">The data being written</h3>
-  <p class="sub">The writer sees rows, but Parquet stores columns. Select anything in the file and the cells it holds light up here. <strong>Click or drag cells</strong> to see which physical pages hold them (and which sibling values share those pages). Click or drag column headers for whole columns, row numbers for whole rows, Shift-click to extend, and <span id="modKey">⌘</span>/Alt-click to add or remove. To see what a real <code>WHERE</code> query skips, use the <strong>Query</strong> tab.</p>
+  <p class="sub">The writer sees rows, but Parquet stores columns. Select anything in the file and the cells it holds light up here. <strong>Click or drag cells</strong> (or use the arrow keys, Shift+arrow to extend) to see which physical pages hold them (and which sibling values share those pages). Click or drag column headers for whole columns, row numbers for whole rows, Shift-click to extend, and <span id="modKey">⌘</span>/Alt-click to add or remove. To see what a real <code>WHERE</code> query skips, use the <strong>Query</strong> tab.</p>
   <div class="schemabar">
     <span class="sblbl" id="complexLabel">Complex column</span>
     <div class="seg-btns" role="group" aria-labelledby="complexLabel" id="complexBtns">
@@ -568,7 +568,7 @@ footer a{color:var(--cp-link)}
 
   <div class="striphead"><svg class="ficon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.75 1h5.5L13 4.75v9.5A.75.75 0 0 1 12.25 15h-8.5a.75.75 0 0 1-.75-.75V1.75A.75.75 0 0 1 3.75 1Zm5 1.5H4.5v11h7V5.25H9.5a.75.75 0 0 1-.75-.75Z"/></svg><span class="fname">orders.parquet</span><span id="stripMeta">as raw bytes, drawn to scale</span><span class="scalenote" id="scaleNote"></span></div>
   <div class="stripwrap" id="stripwrap">
-    <div class="strip" id="strip" aria-hidden="true"></div>
+    <div class="strip" id="strip" tabindex="0" role="group" aria-label="File bytes drawn to scale. Use the arrow keys to step through blocks in byte order."></div>
     <div class="bracket" id="bracket" aria-hidden="true"></div>
     <div class="hbracket" id="hbracket" aria-hidden="true"></div>
   </div>
@@ -578,7 +578,7 @@ footer a{color:var(--cp-link)}
   <div class="layout">
     <section class="card" aria-labelledby="mapTitle">
       <div class="filehead"><svg class="ficon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.75 1h5.5L13 4.75v9.5A.75.75 0 0 1 12.25 15h-8.5a.75.75 0 0 1-.75-.75V1.75A.75.75 0 0 1 3.75 1Zm5 1.5H4.5v11h7V5.25H9.5a.75.75 0 0 1-.75-.75Z"/></svg><h3 id="mapTitle" class="fname">orders.parquet</h3><span class="fmeta" id="fileMeta"></span></div>
-      <div class="filemap" id="filemap"></div>
+      <div class="filemap" id="filemap" tabindex="-1"></div>
       <div class="legend" aria-label="Legend">
         <span><i class="sw"></i>data page</span>
         <span><i class="sw dict"></i>dictionary page</span>
@@ -2609,7 +2609,13 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
     if(range)clearRange();
     if(queryTable){clearQuery();}
     var b=e.target.closest("[data-id]")||e.target.closest("[data-area]");
-    if(b){selectedFromTable=false;select(b.getAttribute("data-id")||b.getAttribute("data-area"));}
+    if(b){
+      var cid=b.getAttribute("data-id")||b.getAttribute("data-area");
+      selectedFromTable=false;select(cid);
+      /* Re-render drops focus (and Safari never focuses buttons on click), so put it back for arrow keys. */
+      var fb=el("filemap").querySelector('button[data-id="'+cid+'"]');
+      if(fb)fb.focus({preventScroll:true});
+    }
   });
   el("strip").addEventListener("click",function(e){if(range)clearRange();if(queryTable){clearQuery();}var s=e.target.closest("[data-id]");if(s){selectedFromTable=false;select(s.getAttribute("data-id"));}});
   function hoverTarget(e){var t=e.target.closest&&(e.target.closest("[data-id]")||e.target.closest("[data-area]"));return t?(t.getAttribute("data-id")||t.getAttribute("data-area")):null;}
@@ -2628,6 +2634,9 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
     if(e.target.closest&&e.target.closest(".subcol"))return;
     var c=cellAt(e.target);if(!c)return;
     e.preventDefault();
+    /* preventDefault() also blocks focus, so focus the box ourselves for arrow keys. */
+    el("tblbox").focus({preventScroll:true});
+    tableCursor=c;
     /* Shift extends the rectangle that started at the anchor, keeping whatever was added before it. */
     if(e.shiftKey&&anchorCell){setCells(merge(reqBase,rectCells(anchorCell,c)));suppressClick=true;return;}
     drag={a:c,b:c,moved:false,base:isAdd(e)&&range?range.cells:{}};
@@ -2646,7 +2655,7 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
     if(!drag)return;
     var d=drag;drag=null;
     if(d.moved){
-      anchorCell=d.a; reqBase=d.base;
+      anchorCell=d.a; reqBase=d.base; tableCursor=d.b;
       setCells(merge(d.base,rectCells(d.a,d.b)));
       suppressClick=true;setTimeout(function(){suppressClick=false;},0);
     }
@@ -2744,6 +2753,124 @@ print(col.statistics)         # min / max / null_count used for skipping</code><
     setCells(rectCells(c,c));
   });
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&range){clearRange();}});
+
+  /* ---------- Arrow-key navigation ----------
+     Byte strip: Left/Right step through blocks in byte order (Home/End jump to the ends).
+     File map: Left/Right step through blocks in byte order, Up/Down move to the nearest block
+     above or below. Both select as they move.
+     Table: arrows move a one-cell pick (past the edge reaches row numbers / column headers),
+     Shift+arrow extends a rectangle from the anchor. */
+  var NAV_KEYS={ArrowLeft:1,ArrowRight:1,ArrowUp:1,ArrowDown:1,Home:1,End:1};
+  function navSkip(e){
+    if(!NAV_KEYS[e.key]||e.metaKey||e.ctrlKey||e.altKey)return true;
+    var t=e.target;return !!(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"));
+  }
+  function navSelect(id){
+    if(!id||!F.nodes[id])return;
+    if(range)clearRange();
+    if(queryTable)clearQuery();
+    selectedFromTable=false;
+    if(selected!==id)select(id);
+  }
+  el("strip").addEventListener("keydown",function(e){
+    if(navSkip(e))return;
+    e.preventDefault();
+    var order=F.order, last=order.length-1, cur=selected&&F.nodes[selected], idx=cur?order.indexOf(cur):-1, next=null;
+    var fwd=e.key==="ArrowRight"||e.key==="ArrowDown";
+    if(e.key==="Home")next=order[0];
+    else if(e.key==="End")next=order[last];
+    else if(!cur)next=fwd?order[0]:order[last];
+    else if(idx>=0)next=order[Math.max(0,Math.min(last,idx+(fwd?1:-1)))];
+    else{
+      /* Row group / column chunk: step to the block at its start, or the one just before it. */
+      for(var i=0;i<order.length;i++){
+        if(fwd&&order[i].offset>=cur.offset){next=order[i];break;}
+        if(!fwd&&order[i].offset<cur.offset)next=order[i];
+      }
+      next=next||(fwd?order[last]:order[0]);
+    }
+    navSelect(next&&next.id);
+  });
+  el("filemap").addEventListener("keydown",function(e){
+    if(navSkip(e))return;
+    var btns=Array.prototype.slice.call(el("filemap").querySelectorAll("button[data-id]"));
+    if(!btns.length)return;
+    var cur=document.activeElement&&document.activeElement.closest&&document.activeElement.closest("button[data-id]");
+    if(!cur&&selected)cur=el("filemap").querySelector('button[data-id="'+selected+'"]');
+    var i=cur?btns.indexOf(cur):-1, target=null;
+    e.preventDefault();
+    if(e.key==="Home")target=btns[0];
+    else if(e.key==="End")target=btns[btns.length-1];
+    else if(i<0)target=btns[0];
+    else if(e.key==="ArrowRight")target=btns[Math.min(btns.length-1,i+1)];
+    else if(e.key==="ArrowLeft")target=btns[Math.max(0,i-1)];
+    else{
+      /* Nearest row of blocks above/below, then the block closest horizontally in that row. */
+      var down=e.key==="ArrowDown", cr=cur.getBoundingClientRect(), cx=cr.left+cr.width/2, edge=null;
+      var cands=btns.filter(function(b){
+        if(b===cur)return false;
+        var r=b.getBoundingClientRect();
+        return down?r.top>=cr.bottom-2:r.bottom<=cr.top+2;
+      });
+      cands.forEach(function(b){var r=b.getBoundingClientRect(), v=down?r.top:r.bottom;if(edge===null||(down?v<edge:v>edge))edge=v;});
+      var best=null, bd=Infinity;
+      cands.forEach(function(b){
+        var r=b.getBoundingClientRect();
+        if(Math.abs((down?r.top:r.bottom)-edge)>6)return;
+        var d=Math.abs(r.left+r.width/2-cx);
+        if(d<bd){bd=d;best=b;}
+      });
+      target=best||cur;
+    }
+    if(!target||target===cur)return;
+    var id=target.getAttribute("data-id");
+    navSelect(id);
+    var fb=el("filemap").querySelector('button[data-id="'+id+'"]');
+    if(fb)fb.focus();
+  });
+  var tableCursor=null;
+  function scrollCellIntoView(c){
+    var box=el("tblbox"), td=c.r===null?box.querySelector('thead th[data-c="'+c.c+'"]')
+      :box.querySelector(c.c===null?'td.rn[data-r="'+c.r+'"]':'td[data-r="'+c.r+'"][data-c="'+c.c+'"]');
+    if(!td)return;
+    var headH=box.querySelector("thead").offsetHeight, tr=td.parentNode;
+    if(c.r!==null){
+      var top=tr.offsetTop-headH, bottom=tr.offsetTop+tr.offsetHeight;
+      if(top<box.scrollTop)box.scrollTop=Math.max(0,top-(tr.previousElementSibling&&tr.previousElementSibling.classList.contains("rgsep")?tr.previousElementSibling.offsetHeight:0));
+      else if(bottom>box.scrollTop+box.clientHeight)box.scrollTop=bottom-box.clientHeight;
+    }else box.scrollTop=0;
+    var left=td.offsetLeft, right=left+td.offsetWidth;
+    if(left<box.scrollLeft)box.scrollLeft=left;
+    else if(right>box.scrollLeft+box.clientWidth)box.scrollLeft=right-box.clientWidth;
+  }
+  el("tblbox").addEventListener("keydown",function(e){
+    if(e.key==="Escape"||e.metaKey||e.ctrlKey||e.altKey)return;
+    if(!(e.key in {ArrowLeft:1,ArrowRight:1,ArrowUp:1,ArrowDown:1}))return;
+    e.preventDefault();
+    var lastR=N-1, lastC=F.tcols.length-1;
+    var cur=(range&&tableCursor)||(range&&anchorCell)||null, c;
+    if(!cur)c={r:0,c:0};
+    else{
+      c={r:cur.r,c:cur.c};
+      if(e.key==="ArrowDown"){if(c.r===null)c.r=0;else c.r=Math.min(lastR,c.r+1);}
+      else if(e.key==="ArrowUp"){if(c.r===null)return;c.r=c.r===0&&c.c!==null?null:Math.max(0,c.r-1);}
+      else if(e.key==="ArrowRight"){if(c.c===null)c.c=0;else c.c=Math.min(lastC,c.c+1);}
+      else{if(c.c===null)return;c.c=c.c===0&&c.r!==null?null:Math.max(0,c.c-1);}
+    }
+    if(c.r===null&&c.c===null)return;
+    tableCursor=c;
+    if(e.shiftKey&&anchorCell&&range){
+      setCells(merge(reqBase,rectCells(anchorCell,c)));
+    }else{
+      anchorCell=c; reqBase={};
+      if(c.r!==null&&c.c!==null){
+        var id=pageForCell(c.r,c.c);
+        if(id&&selected!==id){select(id);selectedFromTable=true;}
+      }
+      setCells(rectCells(c,c));
+    }
+    scrollCellIntoView(c);
+  });
   el("rcClear").addEventListener("click",clearRange);
   el("rcToQuery").addEventListener("click",function(){clearRange();setTab("query",false);});
   el("setToggle").addEventListener("click",function(){
